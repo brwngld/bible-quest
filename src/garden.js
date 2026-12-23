@@ -23,10 +23,10 @@ export const topOf = k => { const l = climbs[k][climbs[k].length-1]; return { x:
 
 const BEASTS_ART = ['hart','lamb','lion','elephant','horse','eagle'], PEOPLE = ['adam_light','adam_leaf','adam_skin','eve_light','eve_leaf','eve_skin'];
 export const U = { time: { value: 0 }, fall: { value: 0 }, dusk: { value: 0 }, sun: { value: new THREE.Vector3(1, 1, 1) }, air: { value: new THREE.Vector4(0, 0, 0, 0) }, hero: { value: new THREE.Vector3(0, 0, 0) } };
-const WIND = `float wind(vec2 p){ float g=.5+.5*sin(time*.62-p.x*.17+p.y*.06+1.7*sin(time*.23+p.x*.05)); return .25+g*g*1.35+.28*sin(time*2.7+p.x*1.1+p.y*.7)*(.4+g)+.12*sin(time*5.3+p.x*2.9); }`;
+export const WIND = `float wind(vec2 p){ float g=.5+.5*sin(time*.62-p.x*.17+p.y*.06+1.7*sin(time*.23+p.x*.05)); return .25+g*g*1.35+.28*sin(time*2.7+p.x*1.1+p.y*.7)*(.4+g)+.12*sin(time*5.3+p.x*2.9); }`;
 const VERT = `attribute vec2 aux; uniform float time; ${WIND} varying vec2 vUv; varying float vTone, vDepth; varying vec3 vP;
 void main(){ vUv=uv; vTone=aux.y; vec4 w=modelMatrix*vec4(position,1.); if(aux.x!=0.){ float b=aux.x*wind(w.xz); w.x+=b; w.y-=abs(b)*.22; } vP=w.xyz; vec4 m=viewMatrix*w; vDepth=-m.z; gl_Position=projectionMatrix*m; }`;
-const GRADE = `uniform float fall, dusk; uniform vec3 sun; uniform vec4 air; vec3 grade(vec3 c){ c*=sun; float l=dot(c,vec3(.3,.59,.11)); c=mix(c,l*vec3(.92,.74,.9),.62*fall); c=mix(c,c*vec3(1.05,.72,.6),dusk*.6); return c*(1.-.42*fall); }
+export const GRADE = `uniform float fall, dusk; uniform vec3 sun; uniform vec4 air; vec3 grade(vec3 c){ c*=sun; float l=dot(c,vec3(.3,.59,.11)); c=mix(c,l*vec3(.92,.74,.9),.62*fall); c=mix(c,c*vec3(1.05,.72,.6),dusk*.6); return c*(1.-.42*fall); }
 vec3 hazeCol(){ return mix(mix(mix(vec3(1.,.87,.6),vec3(.98,.56,.34),dusk),vec3(.36,.22,.32),fall*.85),air.rgb,air.a); }
 uniform float time; float shade(vec2 p){ p=p*.045+vec2(time*.035,time*.012); float c=sin(p.x*2.+1.3*sin(p.y*1.7+p.x))*sin(p.y*2.3+1.1*sin(p.x*1.3)); return 1.-.26*smoothstep(.05,.6,c); }`;
 const FRAG = `uniform sampler2D map; uniform float hazeK, cloud; uniform vec4 tint; varying vec2 vUv; varying float vTone, vDepth; varying vec3 vP; ${GRADE}
@@ -43,7 +43,7 @@ export function mesh(verts, uvs, aux, idx, mat, order=0) {
 const clampv = v => Math.max(0, Math.min(1, v));
 export const again = async (f, tries = 5) => { for (let i = 1;; i++) try { return await f(); } catch (e) { if (i >= tries) throw e; await new Promise(r => setTimeout(r, 300*2**(i-1))); } };
 export async function loadArt(onStep) {
-  const files = { sky: 'sky.jpg', him: 'him.webp', her: 'her.webp' }; for (const k of ['trees','great','small','ground','hills','cherub','serpent','sea',...BEASTS_ART,...PEOPLE]) files[k] = k+'.webp'; const out = {}, L = new THREE.TextureLoader(); let n = 0;
+  const files = { sky: 'sky.jpg', him: 'him.webp', her: 'her.webp' }; for (const k of ['trees','great','small','ground','hills','cherub','serpent','sea','ox','giraffe',...BEASTS_ART,...PEOPLE]) files[k] = k+'.webp'; const out = {}, L = new THREE.TextureLoader(); let n = 0;
   await Promise.all(Object.entries(files).map(async ([k, f]) => { const t = await again(() => L.loadAsync('art/'+f)); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.anisotropy = 4; out[k] = t; onStep(++n/Object.keys(files).length); }));
   out.ground.wrapS = out.hills.wrapS = out.sky.wrapS = THREE.RepeatWrapping; return out;
 }
@@ -53,17 +53,17 @@ let glowTex;
 export function glowCard(w, h, color, a=1, order=40, tex) { glowTex ||= dot(); const m = mesh([-w/2,-h/2,0, w/2,-h/2,0, w/2,h/2,0, -w/2,h/2,0], [0,0,1,0,1,1,0,1], [0,1,0,1,0,1,0,1], [0,1,2,0,2,3], material(tex || glowTex, { frag: GLOWF, add: 1 }), order); const c = new THREE.Color(color); m.material.uniforms.tint.value.set(c.r, c.g, c.b, a); m.setGlow = v => m.material.uniforms.tint.value.w = v; return m; }
 
 // one cell of a picture, standing upright in the world
-const PIC = { trees: [2048, 2048], great: [2048, 1024], small: [2048, 1024], cherub: [512, 512], sea: [1536, 1152], serpent: [2048, 640], him: [2560, 2800], her: [2560, 2800] }; for (const k of BEASTS_ART) PIC[k] = [1536, 1152]; for (const k of PEOPLE) PIC[k] = [2048, 960];
+const PIC = { trees: [2048, 2048], great: [2048, 1024], small: [2048, 1024], cherub: [512, 512], sea: [1536, 1152], serpent: [2048, 640], him: [2560, 2800], her: [2560, 2800] }; for (const k of ['ox','giraffe',...BEASTS_ART]) PIC[k] = [1536, 1152]; for (const k of PEOPLE) PIC[k] = [2048, 960];
 export const CELL = {
   oak: ['trees', 0, 0, 1024, 1024], teal: ['trees', 1024, 0, 1024, 1024], palm: ['trees', 0, 1024, 512, 1024], cypress: ['trees', 512, 1024, 512, 1024], gold: ['trees', 1024, 1024, 1024, 1024], life: ['great', 0, 0, 1024, 1024], know: ['great', 1024, 0, 1024, 1024],
   g0: ['small', 0, 0, 256, 256], g1: ['small', 256, 0, 256, 256], g2: ['small', 512, 0, 256, 256], f0: ['small', 768, 0, 256, 256], f1: ['small', 1024, 0, 256, 256], f2: ['small', 1280, 0, 256, 256], f3: ['small', 1536, 0, 256, 256], fern: ['small', 1792, 0, 256, 256],
   bush: ['small', 0, 256, 512, 256], rose: ['small', 512, 256, 512, 256], big: ['small', 1024, 256, 512, 256], fern2: ['small', 1536, 256, 256, 256], thorn: ['small', 1792, 256, 256, 256], ledge: ['small', 0, 512, 1024, 384], vine: ['small', 1024, 512, 256, 512], vine2: ['small', 1280, 512, 256, 512], fore: ['small', 1536, 512, 512, 512],
   cherub: ['cherub', 0, 0, 512, 512],
 };
-const uvOf = ([t, x, y, w, h], flip) => { const [W, H] = PIC[t], e = t === 'trees' || t === 'great' ? 7 : 1.5, a = (x+e)/W, b = (x+w-e)/W, c = 1-(y+h-e)/H, d = 1-(y+e)/H; return flip ? [b,c,a,c,a,d,b,d] : [a,c,b,c,b,d,a,d]; };
+export const uvOf = ([t, x, y, w, h], flip) => { const [W, H] = PIC[t], e = t === 'trees' || t === 'great' ? 7 : 1.5, a = (x+e)/W, b = (x+w-e)/W, c = 1-(y+h-e)/H, d = 1-(y+e)/H; return flip ? [b,c,a,c,a,d,b,d] : [a,c,b,c,b,d,a,d]; };
 const FIG = `uniform sampler2D map; uniform vec4 tint; uniform float rad, coat, hazeK, rows, cut; varying vec2 vUv; varying float vTone, vDepth; varying vec3 vP; ${GRADE}
 void main(){ if(vP.y<cut) discard; vec4 c=texture2D(map,vUv); if(c.a<.02) discard; vec3 o=c.rgb/c.a; 
- float gl=dot(o,vec3(.3,.59,.11)); vec3 k=mix(vec3(gl),o,.86)*vec3(1.,.97,.86); k=mix(k,k*vec3(.62,.8,.55),(1.-smoothstep(0.,.45,fract(vUv.y*rows)))*.45); vec3 lit=min(o*1.12+vec3(.17,.12,.04)*(1.05-vUv.y*0.),1.); k=mix(k,lit,rad); vec3 gr=grade(k); gr=mix(gr,k,.3*(1.-fall*.5)); o=mix(gr,k,coat); gl_FragColor=vec4(o*c.a,c.a)*tint.a; }`;
+ float gl=dot(o,vec3(.3,.59,.11)); vec3 k=mix(vec3(gl),o,.86)*vec3(1.,.97,.86); k=mix(k,k*vec3(.62,.8,.55),(1.-smoothstep(0.,.45,fract(vUv.y*rows)))*.45); vec3 lit=min(o*1.12+vec3(.17,.12,.04)*(1.05-vUv.y*0.),1.); k=mix(k,lit,rad); vec3 gr=grade(k); gr=mix(gr,k,.3*(1.-fall*.5)); o=mix(gr,k,coat); o=mix(o,air.rgb,air.a*(1.-exp(-max(vDepth-18.,0.)*hazeK))); gl_FragColor=vec4(o*c.a,c.a)*tint.a; }`;
 export class Card {
   constructor(art, cell, w, h, o={}) {
     this.cell = CELL[cell] || cell; const y = o.center ? -h/2 : 0, s = o.sway || 0;

@@ -11,7 +11,7 @@ export const creation = [
     await S.v('In the beginning God created the heaven and the earth.', 'Genesis 1:1'); S.black(0, 3);
     await S.touch('Touch the darkness. Create the heaven', 'heaven', 5);
     await S.touch('Now touch the middle. Create the earth', 'earth', 4); await S.wait(1.4);
-    S.card('In the beginning', 'Genesis 1'); await S.wait(3.6);
+    S.card('In the beginning', 'Genesis 1', 'above'); await S.wait(3.6);
     await S.v('And the earth was without form, and void; and darkness was upon the face of the deep.', 'Genesis 1:2');
     S.dive(); await S.wait(3.2); S.world('deep'); S.black(0, 2); await S.wait(1);
     await S.v('And the Spirit of God moved upon the face of the waters.', 'Genesis 1:2');
@@ -37,6 +37,7 @@ export const creation = [
     await S.touch('Touch the land. Bring forth grass, flowers and trees', 'grow', 9);
     await S.n('A minute ago there was only stone. Now the wind has something to play with.');
     S.evening(); await S.v('And the evening and the morning were the third day.', 'Genesis 1:13'); await S.morning();
+    await S.n('Look at what he has made. Go wherever you like, and come back when you are ready.'); await S.explore('Explore the new land', 'Go on to the fourth day');
   } },
   { title: 'The greater light and the lesser', async run(S) {
     S.world('land'); S.card('The fourth day', 'Genesis 1:14'); await S.wait(3);
@@ -57,9 +58,10 @@ export const creation = [
     await S.touch('Touch the sea. Fill it with life', 'sea', 5);
     await S.touch('Touch the sky. Fill it with birds', 'air', 5);
     S.evening(); await S.v('And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth.', 'Genesis 1:22'); await S.morning();
+    await S.n('This morning the sea was empty. Go down now, and look.'); await S.explore('Explore the sea', 'Go on to the sixth day');
     S.card('The sixth day', 'Genesis 1:24'); await S.wait(2.6);
     await S.v('And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so.', 'Genesis 1:24');
-    await S.touch('Touch the land. Bring forth the animals', 'beasts', 5);
+    await S.touch('Touch the land. Bring forth the animals', 'beasts', 7);
     await S.n('Everything is ready. The table is laid, the lamps are lit, and the house is full of music. And still God is not finished.');
     await S.v('Let us make man in our image, after our likeness:', 'Genesis 1:26', 'God');
     await S.touch('Touch the land. Create man in his image', 'man', 1); await S.wait(2);
@@ -70,7 +72,8 @@ export const creation = [
     S.world('full'); S.card('The seventh day', 'Genesis 2:1'); await S.wait(3);
     await S.v('Thus the heavens and the earth were finished, and all the host of them.', 'Genesis 2:1');
     await S.v('And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made.', 'Genesis 2:2');
-    S.goal('Rest. There is nothing to touch now'); await S.wait(7); S.goal('');
+    S.goal('Rest. There is nothing to touch now'); await S.wait(5); S.goal('');
+    await S.n('He rested, and he looked at all of it. Seven places are marked with light. Go and find them.'); await S.explore('Find the seven places', 'Turn the page');
     await S.n('Now the book turns back a page, and comes close, to show you how the man was made.');
     S.black(1, 1.6); await S.wait(1.8); S.world('dust'); S.black(0, 2.5);
     await S.v('But there went up a mist from the earth, and watered the whole face of the ground.', 'Genesis 2:6');

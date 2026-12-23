@@ -1,9 +1,10 @@
 // Music, water and birds, made in the browser, and the narrator's spoken voice.
-let A, out, wet, water, mood = 0, next = 0, step = 0, bird = 0; export const opt = { voice: true, sound: true };
+let A, out, wet, water, mood = 0, next = 0, step = 0, bird = 0; export const opt = { voice: true, sound: true, vv: 1, mv: 1 }; const level = () => opt.sound ? .5*opt.mv : 0; // vv and mv: how loud the narrator and the music are, 0 to 1
 export function wake() { try { navigator.audioSession.type = 'playback'; } catch {} if (A) { A.resume?.(); return; } try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
-  out = A.createGain(); out.gain.value = opt.sound ? .5 : 0; out.connect(A.destination); wet = A.createDelay(1); wet.delayTime.value = .37; const f = A.createGain(); f.gain.value = .42; wet.connect(f); f.connect(wet); f.connect(out);
+  out = A.createGain(); out.gain.value = level(); out.connect(A.destination); wet = A.createDelay(1); wet.delayTime.value = .37; const f = A.createGain(); f.gain.value = .42; wet.connect(f); f.connect(wet); f.connect(out);
   const b = A.createBuffer(1, A.sampleRate*2, A.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2-1; const s = A.createBufferSource(); s.buffer = b; s.loop = true; const l = A.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = 900; water = A.createGain(); water.gain.value = 0; s.connect(l); l.connect(water); water.connect(out); s.start(); next = A.currentTime+.2; }
-export function setSound(v) { opt.sound = v; if (out) out.gain.value = v ? .5 : 0; }
+export function setSound(v) { opt.sound = v; if (out) out.gain.value = level(); }
+export function setLevels(v, m) { opt.vv = v; opt.mv = m; if (loud) loud.gain.value = 1.15*v; if (out && !now) out.gain.value = level(); }
 function note(f, t, len, v, type='sine', slide) { const o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t+len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t+Math.min(.5*len, len > 2 ? 1.2 : .015)); g.gain.exponentialRampToValueAtTime(.0004, t+len); o.connect(g); g.connect(out); g.connect(wet); o.start(t); o.stop(t+len+.05); }
 const HZ = n => 220*2**(n/12), CH = [[[0,7,12,16],[-4,3,8,15],[-7,5,9,12],[-5,2,7,14]], [[0,7,12,15],[-4,3,8,12],[-7,0,5,8],[-5,2,6,11]], [[0,1,7,12],[-1,6,7,11],[-4,3,4,8],[-5,1,7,8]], [[0,7,12,19],[0,5,12,17],[-3,4,9,16],[-5,2,7,14]]];
 export function setMood(m) { mood = m; }
@@ -20,7 +21,7 @@ let now = null, turn = 0, loud, reel; const get = (f, how) => again(() => fetch(
 export const gather = () => reel ||= Promise.all([get('lines.json', 'json'), get('all.mp3', 'arrayBuffer')]).catch(e => { reel = null; throw e; });
 const tape = async k => { const [where, all] = await gather(); if (!where[k]) throw new Error('no recording '+k); return all.slice(...where[k]); };
 export const heard = { line: '', seconds: 0, ended: false };
-export async function speak(text) { hush(); if (!opt.voice || !A) return; const mine = ++turn; try { const b = await A.decodeAudioData(await tape(key(text))); if (mine !== turn || !opt.voice) return; loud ||= (() => { const g = A.createGain(); g.gain.value = 1.15; g.connect(A.destination); return g; })(); now = A.createBufferSource(); now.buffer = b; now.connect(loud); Object.assign(heard, { line: text, seconds: b.duration, ended: false }); const me = now; me.onended = () => { if (now === me) { now = null; heard.ended = true; duck(1); } }; duck(.4); now.start(); } catch (e) { console.warn(String(e)); } }
-const duck = v => out?.gain.setTargetAtTime((opt.sound ? .5 : 0)*v, A.currentTime, .25);
+export async function speak(text) { hush(); if (!opt.voice || !A) return; const mine = ++turn; try { const b = await A.decodeAudioData(await tape(key(text))); if (mine !== turn || !opt.voice) return; loud ||= (() => { const g = A.createGain(); g.gain.value = 1.15*opt.vv; g.connect(A.destination); return g; })(); now = A.createBufferSource(); now.buffer = b; now.connect(loud); Object.assign(heard, { line: text, seconds: b.duration, ended: false }); const me = now; me.onended = () => { if (now === me) { now = null; heard.ended = true; duck(1); } }; duck(.4); now.start(); } catch (e) { console.warn(String(e)); } }
+const duck = v => out?.gain.setTargetAtTime(level()*v, A.currentTime, .25);
 export const hush = () => { turn++; if (now) { const n = now; now = null; try { n.stop(); } catch {} duck(1); } };
 gather().catch(() => {});

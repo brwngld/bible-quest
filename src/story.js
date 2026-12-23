@@ -121,7 +121,8 @@ const garden = [
     await S.n('That is the last page of the book. Between here and there is everything.'); S.end();
   } },
   { title: 'Walk in the garden', async run(S) { S.set({ who: 'reader', x: LIFE-6, fall: 0, beasts: 1 }); S.film(0); S.black(0, 1.5); await S.n('The garden as it was. Walk as long as you like. Seven lights are hidden here, one for each day of creation.'); S.goal('Find the seven lights of creation'); await new Promise(() => {}); } },
+  { title: 'Explore the world', async run(S) { S.world('full'); S.fly(); await S.wait(1); await S.n('This is the earth as it was on the seventh day. Nothing here is broken yet.'); await S.explore('Explore the land and the sea'); } },
 ];
 
-export const EDEN = creation.length, LAST = EDEN+6, ROAM = EDEN+7; // where the garden begins, the last chapter, and free walking
+export const EDEN = creation.length, LAST = EDEN+6, ROAM = EDEN+7, WORLD = EDEN+8; // where the garden begins, the last chapter, free walking, and free flight over the whole earth
 export const chapters = [...creation, ...garden];
