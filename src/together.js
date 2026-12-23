@@ -1,5 +1,5 @@
 // What Adam and the woman say and sing to one another when nobody has asked them to do anything.
-// Lines with a verse are the King James text; lines without one are ours. 'sung' lines are set to a tune by tools/sing.py.
+// Lines with a verse are the King James text; lines without one are ours. 'sung' lines are spoken over an old tune by tools/song.py.
 export const TALKS = [
   [{ by: 'Adam', t: 'The LORD God set me here to dress this garden, and to keep it. It is his. We look after it for him.', r: '' }, { by: 'Adam', t: 'And the LORD God commanded the man, saying, Of every tree of the garden thou mayest freely eat:', r: 'Genesis 2:16' }, { by: 'Adam', t: 'But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die.', r: 'Genesis 2:17' }, { by: 'The woman', t: 'Then there is one tree we leave alone, and all the rest are given.', r: '' }],
   [{ by: 'The woman', t: 'Tell me what there was before the garden.', r: '' }, { by: 'Adam', t: 'In the beginning God created the heaven and the earth.', r: 'Genesis 1:1' }, { by: 'Adam', t: 'And God said, Let there be light: and there was light.', r: 'Genesis 1:3' }, { by: 'Adam', t: 'He only spoke, and it was so. Everything you can see began as his word.', r: '' }],

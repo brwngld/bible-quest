@@ -21,7 +21,6 @@ export const ledges = [], climbs = {};
 for (const [k, [x0, ...L]] of Object.entries(CLIMBS)) climbs[k] = L.map(([x, h, w]) => { const l = { x, y: G(x0)+h, w, climb: k }; ledges.push(l); return l; });
 export const topOf = k => { const l = climbs[k][climbs[k].length-1]; return { x: l.x, y: l.y, climb: k }; };
 
-const BEASTS_ART = ['hart','lamb','lion','elephant','horse','eagle'], PEOPLE = ['adam_light','adam_leaf','adam_skin','eve_light','eve_leaf','eve_skin'], LIFE_ART = ['hart','lamb','lion','elephant','horse','ox','giraffe','adam','eve'].map(k => k+'_life');
 export const U = { time: { value: 0 }, fall: { value: 0 }, dusk: { value: 0 }, sun: { value: new THREE.Vector3(1, 1, 1) }, air: { value: new THREE.Vector4(0, 0, 0, 0) }, hero: { value: new THREE.Vector3(0, 0, 0) } };
 export const WIND = `float wind(vec2 p){ float g=.5+.5*sin(time*.62-p.x*.17+p.y*.06+1.7*sin(time*.23+p.x*.05)); return .25+g*g*1.35+.28*sin(time*2.7+p.x*1.1+p.y*.7)*(.4+g)+.12*sin(time*5.3+p.x*2.9); }`;
 const VERT = `attribute vec2 aux; uniform float time; ${WIND} varying vec2 vUv; varying float vTone, vDepth; varying vec3 vP;
@@ -43,7 +42,7 @@ export function mesh(verts, uvs, aux, idx, mat, order=0) {
 const clampv = v => Math.max(0, Math.min(1, v));
 export const again = async (f, tries = 5) => { for (let i = 1;; i++) try { return await f(); } catch (e) { if (i >= tries) throw e; await new Promise(r => setTimeout(r, 300*2**(i-1))); } };
 export async function loadArt(onStep) {
-  const files = { sky: 'sky.jpg', him: 'him.webp', her: 'her.webp' }; for (const k of ['trees','great','small','ground','hills','cherub','serpent','sea','fish','ox','giraffe',...LIFE_ART,...BEASTS_ART,...PEOPLE]) files[k] = k+'.webp'; const out = {}, L = new THREE.TextureLoader(); let n = 0;
+  const files = { sky: 'sky.jpg', him: 'him.webp', her: 'her.webp' }; for (const k of ['trees','great','small','ground','hills','cherub','serpent','sea','fish','eagle']) files[k] = k+'.webp'; const out = {}, L = new THREE.TextureLoader(); let n = 0;
   await Promise.all(Object.entries(files).map(async ([k, f]) => { const t = await again(() => L.loadAsync('art/'+f)); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.anisotropy = 4; out[k] = t; onStep(++n/Object.keys(files).length); }));
   out.ground.wrapS = out.hills.wrapS = out.sky.wrapS = THREE.RepeatWrapping; return out;
 }
@@ -53,7 +52,7 @@ let glowTex;
 export function glowCard(w, h, color, a=1, order=40, tex) { glowTex ||= dot(); const m = mesh([-w/2,-h/2,0, w/2,-h/2,0, w/2,h/2,0, -w/2,h/2,0], [0,0,1,0,1,1,0,1], [0,1,0,1,0,1,0,1], [0,1,2,0,2,3], material(tex || glowTex, { frag: GLOWF, add: 1 }), order); const c = new THREE.Color(color); m.material.uniforms.tint.value.set(c.r, c.g, c.b, a); m.setGlow = v => m.material.uniforms.tint.value.w = v; return m; }
 
 // one cell of a picture, standing upright in the world
-const PIC = { trees: [2048, 2048], great: [2048, 1024], small: [2048, 1024], cherub: [512, 512], sea: [1536, 1152], serpent: [2048, 640], him: [2560, 2800], her: [2560, 2800] }; for (const k of ['ox','giraffe',...BEASTS_ART]) PIC[k] = [1536, 1152]; for (const k of PEOPLE) PIC[k] = [2048, 960]; for (const k of LIFE_ART) PIC[k] = /adam|eve/.test(k) ? [2048, 1920] : [1536, 768]; PIC.fish = [1536, 1536];
+const PIC = { trees: [2048, 2048], great: [2048, 1024], small: [2048, 1024], cherub: [512, 512], sea: [1536, 1152], serpent: [2048, 640], him: [2560, 2800], her: [2560, 2800] }; PIC.eagle = [1536, 1152]; PIC.fish = [1536, 1536];
 export const CELL = {
   oak: ['trees', 0, 0, 1024, 1024], teal: ['trees', 1024, 0, 1024, 1024], palm: ['trees', 0, 1024, 512, 1024], cypress: ['trees', 512, 1024, 512, 1024], gold: ['trees', 1024, 1024, 1024, 1024], life: ['great', 0, 0, 1024, 1024], know: ['great', 1024, 0, 1024, 1024],
   g0: ['small', 0, 0, 256, 256], g1: ['small', 256, 0, 256, 256], g2: ['small', 512, 0, 256, 256], f0: ['small', 768, 0, 256, 256], f1: ['small', 1024, 0, 256, 256], f2: ['small', 1280, 0, 256, 256], f3: ['small', 1536, 0, 256, 256], fern: ['small', 1792, 0, 256, 256],
