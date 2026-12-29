@@ -26,7 +26,7 @@ export function mesh(verts, uvs, aux, idx, mat, order=0) {
 const clampv = v => Math.max(0, Math.min(1, v));
 export const again = async (f, tries = 5) => { for (let i = 1;; i++) try { return await f(); } catch (e) { if (i >= tries) throw e; await new Promise(r => setTimeout(r, 300*2**(i-1))); } };
 export async function loadArt(onStep) {
-  const files = {}; for (const k of ['trees','great','small','cherub','sea','fish','eagle']) files[k] = k+'.webp'; const out = {}, L = new THREE.TextureLoader(); let n = 0;
+  const files = {}; for (const k of ['trees','great','small','cherub']) files[k] = k+'.webp'; const out = {}, L = new THREE.TextureLoader(); let n = 0;
   await Promise.all(Object.entries(files).map(async ([k, f]) => { const t = await again(() => L.loadAsync('art/'+f)); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.anisotropy = 4; out[k] = t; onStep(++n/Object.keys(files).length); }));
   return out;
 }
@@ -36,7 +36,7 @@ let glowTex;
 export function glowCard(w, h, color, a=1, order=40, tex) { glowTex ||= dot(); const m = mesh([-w/2,-h/2,0, w/2,-h/2,0, w/2,h/2,0, -w/2,h/2,0], [0,0,1,0,1,1,0,1], [0,1,0,1,0,1,0,1], [0,1,2,0,2,3], material(tex || glowTex, { frag: GLOWF, add: 1 }), order); const c = new THREE.Color(color); m.material.uniforms.tint.value.set(c.r, c.g, c.b, a); m.setGlow = v => m.material.uniforms.tint.value.w = v; return m; }
 
 // one cell of a picture, standing upright in the world
-const PIC = { trees: [2048, 2048], great: [2048, 1024], small: [2048, 1024], cherub: [512, 512], sea: [1536, 1152] }; PIC.eagle = [1536, 1152]; PIC.fish = [1536, 1536];
+const PIC = { trees: [2048, 2048], great: [2048, 1024], small: [2048, 1024], cherub: [512, 512] };
 export const CELL = {
   oak: ['trees', 0, 0, 1024, 1024], teal: ['trees', 1024, 0, 1024, 1024], palm: ['trees', 0, 1024, 512, 1024], cypress: ['trees', 512, 1024, 512, 1024], gold: ['trees', 1024, 1024, 1024, 1024], life: ['great', 0, 0, 1024, 1024], know: ['great', 1024, 0, 1024, 1024],
   g0: ['small', 0, 0, 256, 256], g1: ['small', 256, 0, 256, 256], g2: ['small', 512, 0, 256, 256], f0: ['small', 768, 0, 256, 256], f1: ['small', 1024, 0, 256, 256], f2: ['small', 1280, 0, 256, 256], f3: ['small', 1536, 0, 256, 256], fern: ['small', 1792, 0, 256, 256],

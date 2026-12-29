@@ -16,7 +16,9 @@ export const LIGHTS = [
 
 export const BEASTS = [
   { k: 'hart', x: 115, z: -274, h: 3.2, names: ['Hart', 'Swiftfoot', 'Branch-crown'] }, { k: 'lamb', x: 103, z: -207, h: 1.5, names: ['Lamb', 'Cloudling', 'Softwool'] }, { k: 'lion', x: 143, z: -214, h: 2.5, names: ['Lion', 'Goldmane', 'Thunder-voice'] },
-  { k: 'elephant', x: 78, z: -242, h: 4.6, names: ['Elephant', 'Longnose', 'Walking-hill'] }, { k: 'horse', x: 72, z: -258, h: 3.2, names: ['Horse', 'Windrunner', 'Drumhoof'] }, { k: 'eagle', x: 147, z: -261, h: 1.6, fly: 2.7, names: ['Eagle', 'Skywatcher', 'Broadwing'] },
+  { k: 'elephant', x: 78, z: -242, h: 4.6, names: ['Elephant', 'Longnose', 'Walking-hill'] }, { k: 'horse', x: 72, z: -258, h: 3.2, names: ['Horse', 'Windrunner', 'Drumhoof'] }, { k: 'eagle', x: 147, z: -261, h: 1.1, fly: 4.2, names: ['Eagle', 'Skywatcher', 'Broadwing'] },
+  { k: 'ox', x: 133.5, z: -261, h: 2.9, names: ['Ox', 'Strongneck', 'Field-friend'] }, { k: 'giraffe', x: 121.5, z: -218.5, h: 5.9, names: ['Giraffe', 'Treetop', 'Longstrider'] }, { k: 'camel', x: 82, z: -222.5, h: 3.6, names: ['Camel', 'Hillback', 'Far-walker'] },
+  { k: 'bear', x: 89.5, z: -274, h: 2.6, names: ['Bear', 'Honeypaw', 'Bigfoot'] }, { k: 'leopard', x: 94.5, z: -198.5, h: 2.1, names: ['Leopard', 'Spots', 'Quickshadow'] }, { k: 'dove', x: 119, z: -236, h: .7, fly: 3.4, names: ['Dove', 'Whitefeather', 'Softcall'] },
 ];
 // they stand along the way from the pool to the east gate once the ground is cursed
 export const THORNS = [[121, -238.5], [127, -234.8], [131.5, -240.5], [139, -226], [141.5, -224], [146, -229.5], [147, -221], [151.5, -226.5], [154, -219], [157, -224.8]];
@@ -58,7 +60,7 @@ const garden = [
     await S.v('And out of the ground the LORD God formed every beast of the field, and every fowl of the air; and brought them unto Adam to see what he would call them:', 'Genesis 2:19');
     await S.n('Go and meet them. There is no wrong answer. Whatever you say, that is what they will be.');
     let c = 0; await S.each('Give the animals their names', BEASTS.map(b => ({ at: [b.x, b.z], beast: b.k, verb: 'Name', async on() {
-      const i = await S.ask('What will you call this creature?', b.names); S.name(b.k, b.names[i]); S.toast(`${b.names[i]}. ${++c} of 6 named`); } })));
+      const i = await S.ask('What will you call this creature?', b.names); S.name(b.k, b.names[i]); S.toast(`${b.names[i]}. ${++c} of ${BEASTS.length} named`); } })));
     await S.v('And whatsoever Adam called every living creature, that was the name thereof.', 'Genesis 2:19');
     await S.n('They came two by two and went away two by two. You watched the last pair go.');
     await S.v('But for Adam there was not found an help meet for him.', 'Genesis 2:20');
