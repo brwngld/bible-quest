@@ -70,6 +70,7 @@ const garden = [
     await S.v('And the rib, which the LORD God had taken from man, made he a woman, and brought her unto the man.', 'Genesis 2:22');
     S.other('eve', [LIFE[0]+4.6, LIFE[1]+4.4]); S.kneel(0); S.black(0, 2.5); S.look([LIFE[0]+4.6, LIFE[1]+4.4]); await S.wait(1.5);
     await S.v('This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man.', 'Genesis 2:23', 'Adam');
+    await S.v('Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.', 'Genesis 2:24');
     await S.n('Two of them now, and no shame anywhere in the world.'); S.film(0);
     await S.goto('Walk together to the lion’s meadow', [140, -217.5], 3);
     await S.n('For a while there was only this: work that was glad, rest that was deep, and the sound of God’s voice in the evening.');
@@ -104,17 +105,24 @@ const garden = [
     S.kneel(0); await S.v('I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself.', 'Genesis 3:10', 'Adam');
     await S.v('Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat?', 'Genesis 3:11', 'The LORD God');
     await S.v('The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.', 'Genesis 3:12', 'Adam');
+    await S.v('What is this that thou hast done?', 'Genesis 3:13', 'The LORD God');
     await S.v('The serpent beguiled me, and I did eat.', 'Genesis 3:13', 'The woman');
     await S.n('Everyone pointed at someone else. Then God spoke to the serpent, and inside the curse he hid a promise.');
+    await S.v('Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life:', 'Genesis 3:14', 'The LORD God');
     await S.v('And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.', 'Genesis 3:15', 'The LORD God');
     await S.n('Keep that verse. The rest of the book, all the way to Revelation, is the story of that promise.'); S.film(0);
   } },
   { title: 'East of Eden', async run(S) {
-    S.set({ who: 'adam', at: [120, -238.6], to: SPOT.gate, fall: 1, dusk: 1, coat: 1 }); S.tense(2); S.other('eve', [118.4, -239.6], 1); S.card('East of Eden', 'Genesis 3:17-24');
-    await S.v('Unto Adam also and to his wife did the LORD God make coats of skins, and clothed them.', 'Genesis 3:21');
-    await S.n('Even now, even here, he covered them.');
+    S.set({ who: 'adam', at: [120, -238.6], to: SPOT.gate, fall: 1, dusk: 1, coat: 'leaf' }); S.tense(2); S.other('eve', [118.4, -239.6], 1); S.card('East of Eden', 'Genesis 3:16-24'); S.film(1);
+    await S.v('Unto the woman he said, I will greatly multiply thy sorrow and thy conception; in sorrow thou shalt bring forth children; and thy desire shall be to thy husband, and he shall rule over thee.', 'Genesis 3:16');
     await S.v('cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life; Thorns also and thistles shall it bring forth to thee;', 'Genesis 3:17-18', 'The LORD God');
-    S.thorns(); await S.goto('Leave the garden by the east. Mind the thorns', [170, -220], 2, 1); S.film(1);
+    await S.v('In the sweat of thy face shalt thou eat bread, till thou return unto the ground; for out of it wast thou taken: for dust thou art, and unto dust shalt thou return.', 'Genesis 3:19', 'The LORD God');
+    await S.v('And Adam called his wife’s name Eve; because she was the mother of all living.', 'Genesis 3:20');
+    await S.n('He had just been told that he would die. And he gave her a name that means life.');
+    S.outfit('skin'); await S.v('Unto Adam also and to his wife did the LORD God make coats of skins, and clothed them.', 'Genesis 3:21');
+    await S.n('Even now, even here, he covered them.');
+    S.film(0); S.thorns(); await S.goto('Leave the garden by the east. Mind the thorns', [170, -220], 2, 1); S.film(1);
+    await S.v('And the LORD God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever:', 'Genesis 3:22');
     await S.v('Therefore the LORD God sent him forth from the garden of Eden, to till the ground from whence he was taken.', 'Genesis 3:23');
     S.look(SPOT.gate); S.gate(); await S.wait(3);
     await S.v('So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.', 'Genesis 3:24');

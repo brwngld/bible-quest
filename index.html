@@ -41,6 +41,7 @@ button.main{background:var(--red)}button:focus-visible{outline:3px solid var(--g
 #film:before,#film:after{content:"";position:fixed;left:0;right:0;height:7vh;background:#050807;transition:transform .8s;pointer-events:none}#film:before{top:0;transform:translateY(-100%)}#film:after{bottom:0;transform:translateY(100%)}#film.on:before,#film.on:after{transform:none}
 #say{position:fixed;left:50%;bottom:calc(var(--b) + 4px);transform:translateX(-50%);width:min(740px,calc(100% - 36px));max-height:62vh;overflow:auto;padding:14px 22px 12px;background:#0b1512e6;border-radius:4px;text-align:left;font-weight:500;color:var(--page);display:block;cursor:pointer}
 #say.soft{pointer-events:none;bottom:auto;top:calc(var(--t) + 62px);background:#0b1512a8}
+#hud #deep{position:fixed;right:max(var(--r),calc(50% - 370px));background:#0b1512e6;border:2px solid var(--gold);color:var(--gold);border-radius:44px;z-index:2}#hud #deep.done{border-color:#ffcf7370;color:#e8d3a0}#menu .verse{font:600 clamp(21px,5.2vmin,27px)/1.24 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}#menu .ref{color:var(--gold)}
 #name{color:var(--gold);font-weight:700;display:block}#text{display:block;font-size:20px;line-height:1.38;text-wrap:pretty}#text.verse{font-size:clamp(21px,5.2vmin,27px);line-height:1.24;font-weight:600}#ref{display:block;color:var(--gold);margin-top:4px}#next{display:block;text-align:right;font-weight:700;color:#cfe0c8}
 #ask{position:fixed;inset:0;display:grid;place-content:center;gap:10px;padding:20px var(--r) 20px var(--l);background:#06100ca8;pointer-events:auto}#q{font:700 clamp(26px,6vmin,36px)/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;text-align:center;text-wrap:balance}#opts{display:grid;gap:10px;width:min(480px,84vw);margin:auto}
 #toast{position:absolute;left:50%;bottom:calc(var(--b) + 4px);transform:translateX(-50%);width:max-content;max-width:min(380px,48vw);padding:8px 16px;background:#0b1512d8;border-radius:4px;font-weight:700;opacity:0;transition:opacity .4s;text-align:center;z-index:2}#toast.on{opacity:1}
@@ -73,6 +74,7 @@ button.main{background:var(--red)}button:focus-visible{outline:3px solid var(--g
   <div id="arrow" hidden><i></i><span id="dist"></span></div><div id="toast" role="status"></div>
   <div id="card"><div id="cardA"></div><div id="cardB"></div></div>
   <button id="say" hidden><span id="name"></span><span id="text"></span><span id="ref"></span><span id="next">Continue</span></button>
+  <button id="deep" hidden>Look deeper</button>
   <div id="ask" hidden><p id="q"></p><div id="opts"></div></div>
 </div>
 <div id="title" class="sheet"><div>
@@ -82,7 +84,7 @@ button.main{background:var(--red)}button:focus-visible{outline:3px solid var(--g
   <div id="heroes" role="group" aria-label="Choose the reader"><button id="him" aria-pressed="true"><img src="art/him_big.webp" alt="Young man in a red scarf">Choose him</button><button id="her" aria-pressed="false"><img src="art/her_big.webp" alt="Young woman in a blue scarf">Choose her</button></div>
 </div></div>
 <div id="menu" class="sheet" hidden role="dialog" aria-labelledby="mhead"><div><div id="mtop"><button id="mback">Back</button><h2 id="mhead"></h2><button id="mshut">Close</button></div><div id="mbody"></div></div></div>
-<div id="end" class="sheet" hidden><div><h2>The page turns</h2><p>Next in the book: two brothers in a field, and then a flood.</p><dl><dt>Names you gave</dt><dd id="endNames"></dd><dt>Lights of creation</dt><dd id="endLights"></dd></dl><div class="row"><button id="roam" class="main">Walk in the garden</button><button id="world">Explore the world</button><button id="again">Read it again</button></div></div></div>
+<div id="end" class="sheet" hidden><div><h2>The page turns</h2><p>Next in the book: two brothers in a field, and then a flood.</p><dl><dt>Names you gave</dt><dd id="endNames"></dd><dt>Lights of creation</dt><dd id="endLights"></dd><dt>Looked deeper</dt><dd id="endDeep"></dd></dl><div class="row"><button id="roam" class="main">Walk in the garden</button><button id="world">Explore the world</button><button id="again">Read it again</button></div></div></div>
 <script type="module" src="src/main.js"></script>
 <script>if('serviceWorker' in navigator && /\.github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>

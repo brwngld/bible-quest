@@ -66,12 +66,15 @@ export const creation = [
     await S.v('Let us make man in our image, after our likeness:', 'Genesis 1:26', 'God');
     await S.touch('Touch the land. Create man in his image', 'man', 1); await S.wait(2);
     await S.v('So God created man in his own image, in the image of God created he him; male and female created he them.', 'Genesis 1:27');
+    await S.v('And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.', 'Genesis 1:28');
+    await S.n('The first words people ever heard were a blessing. The whole earth was put into their hands, to care for as he would.');
     S.evening(); await S.v('And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.', 'Genesis 1:31'); await S.morning();
   } },
   { title: 'The breath of life', async run(S) {
     S.world('full'); S.card('The seventh day', 'Genesis 2:1'); await S.wait(3);
     await S.v('Thus the heavens and the earth were finished, and all the host of them.', 'Genesis 2:1');
     await S.v('And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made.', 'Genesis 2:2');
+    await S.v('And God blessed the seventh day, and sanctified it:', 'Genesis 2:3');
     S.goal('Rest. There is nothing to touch now'); await S.wait(5); S.goal('');
     await S.n('He rested, and he looked at all of it. Seven places are marked with light. Go and find them.'); await S.explore('Find the seven places', 'Turn the page');
     await S.n('Now the book turns back a page, and comes close, to show you how the man was made.');
