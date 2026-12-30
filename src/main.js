@@ -25,7 +25,7 @@ let art, turf, eden, clock = 0, T = { fall: 0, dusk: 0, black: 1 }, rate = { fal
 const who = w => w === 'reader' ? save.hero : w;
 
 // ---- input
-const key = {}, input = { ax: 0, ay: 0 }; let jog = false, stood = 0; const setJog = v => { jog = v; stood = 0; $('run').setAttribute('aria-pressed', v); }; /* walking is the usual pace; Run stays on until it is tapped again or the walker stops */ const typing = () => /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+const key = {}, input = { ax: 0, ay: 0 }; let jog = false; const setJog = v => { jog = v; $('runw').textContent = v ? 'Walk' : 'Run'; $('runi').setAttribute('href', v ? '#i-walk' : '#i-run'); }; /* walking is the usual pace; the button names the pace it changes to, and the choice stays until it is tapped again */ const typing = () => /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
 addEventListener('keydown', e => { if (e.repeat || typing()) return; key[e.code] = 1; if (/Space|Arrow/.test(e.code)) e.preventDefault(); if (/Enter|KeyE|Space/.test(e.code) && lineOpen() && document.activeElement?.tagName !== 'BUTTON') advance(); else if (making && !cre.fly.on && /Enter|Space|KeyE/.test(e.code) && !lineOpen() && document.activeElement?.tagName !== 'BUTTON') { if ($('keys').firstChild) $('keys').firstChild.click(); else reachOut(); } else if (!making && playing && document.activeElement?.tagName !== 'BUTTON') { if (e.code === 'Space') eden.jump(); else if (/KeyE|Enter/.test(e.code)) doAct(); } });
 addEventListener('keyup', e => { key[e.code] = 0; }); addEventListener('blur', () => { for (const k in key) key[k] = 0; });
 { const pad = $('pad'), ring = $('ring'), knob = $('knob'); let id = null, ox, oy; pad.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; try { pad.setPointerCapture(id); } catch {} ox = e.clientX; oy = e.clientY; ring.style.left = ox+'px'; ring.style.top = oy+'px'; ring.classList.add('on'); move(e); });
@@ -92,7 +92,7 @@ function stage(token) { // what a chapter can do; a chapter that has been left c
     thorns() { eden.thornsOn = true; }, gate() { eden.gate(); snd.sfx('fall'); }, end() { save.done = true; save.top = ROAM; store(); showEnd(); },
   }; return S;
 }
-async function play(i) { const token = ++run; setJog(false); chapter = i; save.ch = i; if (i < ROAM) save.at = i; seek = i === WORLD; setMark(null); store(); waits = waits.filter(w => w.token === token); line = null; within = false; offer(null); cardT = 0; $('card').classList.remove('on'); $('say').hidden = $('ask').hidden = true; $('end').hidden = true; eden.P.lock = false; eden.busy = false; eden.film = 0; $('hud').hidden = false;
+async function play(i) { const token = ++run; chapter = i; save.ch = i; if (i < ROAM) save.at = i; seek = i === WORLD; setMark(null); store(); waits = waits.filter(w => w.token === token); line = null; within = false; offer(null); cardT = 0; $('card').classList.remove('on'); $('say').hidden = $('ask').hidden = true; $('end').hidden = true; eden.P.lock = false; eden.busy = false; eden.film = 0; $('hud').hidden = false;
   for (; i < chapters.length; i++) { chapter = save.ch = i; store(); if (i < ROAM) save.at = i; store(); await chapters[i].run(stage(token)); if (token !== run || i >= LAST) return; } }
 
 // flying over what has been made: a mark set on the map shows as a pillar of light, and the arrow points to it, or else to the nearest place not yet found
@@ -108,7 +108,7 @@ function step(dt) {
   clock += dt; for (const w of [...waits]) if (clock >= w.t) { waits.splice(waits.indexOf(w), 1); w.r(); }
   if (making) { if (cre.fly.on) steer(dt); cre.step(dt); return; }
   const k = c => key[c] ? 1 : 0, L = lineOpen(); cre.fly.look = save.set.look || 1; if (!L && !eden.film) cre.eye.drag((k('ArrowRight')-k('ArrowLeft'))*dt*1.9, (k('ArrowUp')-k('ArrowDown'))*dt*.9, !(k('ArrowRight')+k('ArrowLeft')+k('ArrowUp')+k('ArrowDown')));
-  ways.step(); eden.fall = U.fall.value; stood = eden.P.v > .3 || eden.P.up ? 0 : stood+dt; if (stood > 1.2 && jog) setJog(false); eden.run = jog || !!(key.ShiftLeft || key.ShiftRight); eden.step(dt, L ? 0 : clamp(input.ax+k('KeyD')-k('KeyA'), -1, 1), L ? 0 : clamp(input.ay+k('KeyW')-k('KeyS'), -1, 1)); cre.step(dt);
+  ways.step(); eden.fall = U.fall.value; eden.run = jog || !!(key.ShiftLeft || key.ShiftRight); eden.step(dt, L ? 0 : clamp(input.ax+k('KeyD')-k('KeyA'), -1, 1), L ? 0 : clamp(input.ay+k('KeyW')-k('KeyS'), -1, 1)); cre.step(dt);
 }
 // the names the reader gave, over the animals that have them
 const tagOf = {}, v3 = new THREE.Vector3(); function tags(on) { for (const b of BEASTS) { const e = tagOf[b.k], o = eden.beasts[b.k], n = save.names[b.k]; let show = on && !!o && !!n && chapter >= GARDEN+2 && !lineOpen() && Math.hypot(o.x-eden.P.x, o.z-eden.P.z) < 20; if (show) { v3.set(o.x, (b.fly ? o.y : cre.land.H(o.x, o.z))+b.h, o.z).project(cre.cam); show = v3.z < 1 && abs(v3.x) < 1.1; } put1(e, 'hidden', !show); if (show) { put1(e, 'textContent', n); put1(e, 'transform', `translate(-50%,-100%) translate(${((v3.x*.5+.5)*innerWidth).toFixed(1)}px,${((.5-v3.y*.5)*tallness).toFixed(1)}px)`); } } }
@@ -127,7 +127,7 @@ function present(dt, t, mid = 1) {
   eden.draw(dt, t, mid); ways.draw(t, cre.eye.yaw); const F = U.fall.value, sun = v3.copy(cre.world.material.uniforms.sunD.value).multiplyScalar(300).add(cre.cam.position).project(cre.cam), seen = sun.z < 1 ? clamp(1.5-max(abs(sun.x), abs(sun.y))*.75, 0, 1) : 0; lens.glow = .26; lens.fall = F; lens.beams = seen*.55*(1-F*.75); lens.beam.uniforms.at.value.set(sun.x*.5+.5, sun.y*.5+.5); cre.draw(lens, dt, t, innerWidth/tallness); tags(true);
   // which way to go
   const near = lineOpen() || eden.busy || eden.film ? null : eden.next(), ar = $('arrow'), far = near && near.d > 5; ar.hidden = !far; if (far) { put1(ar, 'className', near.turn > .45 ? 'r' : near.turn < -.45 ? '' : 'up'); put1($('dist'), 'textContent', Math.round(near.d)+' steps'); }
-  $('act').hidden = $('jump').hidden = $('run').hidden = !!eden.film; $('run').classList.toggle('on', !!eden.run); put1($('actw'), 'textContent', eden.act ? eden.act.verb : 'Action'); $('act').classList.toggle('ready', !!eden.act); page(dt); $('sky').hidden = true;
+  $('act').hidden = $('jump').hidden = $('run').hidden = !!eden.film; put1($('actw'), 'textContent', eden.act ? eden.act.verb : 'Action'); $('act').classList.toggle('ready', !!eden.act); page(dt); $('sky').hidden = true;
   { const [sx, sz] = [eden.P.x, eden.P.z], d = cre.brook(sx, sz); snd.tick(clamp(1-(d-2)/16, .04, .9), F < .3); }
 }
 let last = 0, slow = 0, even = 1/60, playing = false, acc = 0;
