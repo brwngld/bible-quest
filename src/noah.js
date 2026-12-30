@@ -155,7 +155,5 @@ export const noah = [
     await S.v('I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.', 'Genesis 9:13', GOD);
     await S.v('And the bow shall be in the cloud; and I will look upon it, that I may remember the everlasting covenant between God and every living creature of all flesh that is upon the earth.', 'Genesis 9:16', GOD);
     await S.n('A bow is a weapon. He has hung it up in the sky, and it is not pointing at you.'); await S.wait(1.5); S.kneel(0); S.black(1, 3); await S.wait(3.2); A.view(null);
-    await S.n('You lift your hand from the page. You are the reader again, and your face is wet.'); await S.v('Blessed are they that do his commandments, that they may have right to the tree of life, and may enter in through the gates into the city.', 'Revelation 22:14');
-    await S.n('That is the last page of the book. Between here and there is everything.'); S.end();
   } },
 ];

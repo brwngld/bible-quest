@@ -41,13 +41,17 @@ export const WORK = {
   beckon: { T: 1.25, hit: .3, k: [{ t: 0, N: [52, 204, 32], F: [2, 116, -30], d: [1, 0, 0], e: [0, 1, 0], p: .02, y: -.1, l: 0, x: 0, h: .06 }, { t: .45, how: 'a', N: [17, 212, 25], y: -.02 }, { t: 1, N: [52, 204, 32], y: -.1 }] },
   // the back of a hand across the brow
   brow: { T: 2.6, once: 1, k: [{ t: 0, N: [10, 116, 30], F: [-4, 126, -31], d: [1, 0, 0], e: [0, 1, 0], p: 0, y: 0, l: 0, x: 0, h: 0 }, { t: .3, N: [27, 219, 20], p: .06, h: .1 }, { t: .55, N: [29, 220, -9], h: .04 }, { t: .68, N: [32, 208, -4] }, { t: 1, N: [10, 116, 30], F: [-4, 116, -30], p: 0, h: 0 }] },
+  // what do you mean? Both hands thrown up, and let fall
+  shrug: { T: 2.2, hit: .3, k: [{ t: 0, N: [16, 118, 30], F: [16, 118, -30], d: [1, 0, 0], e: [0, 1, 0], p: -.03, y: 0, l: 0, x: 0, h: -.02 }, { t: .24, how: 'd', N: [34, 158, 58], F: [34, 158, -58], p: .07, y: .1, h: .1 }, { t: .5, N: [36, 154, 60], F: [36, 154, -60], y: -.1 }, { t: .72, N: [16, 118, 30], F: [16, 118, -30], p: -.03, y: 0, h: -.06 }, { t: 1, N: [16, 118, 30], F: [16, 118, -30], h: -.02 }] },
+  // pointing at a thing, again and again, and saying its name louder
+  point: { T: 1.5, hit: .3, k: [{ t: 0, N: [30, 136, 20], F: [-2, 120, -30], d: [1, 0, 0], e: [0, 1, 0], p: 0, y: 0, l: 0, x: 0, h: 0 }, { t: .28, how: 'a', N: [72, 150, 16], p: -.14, y: .16, l: 3, x: 4, h: .06 }, { t: .5, N: [66, 146, 16], p: -.10 }, { t: .66, how: 'a', N: [73, 150, 18], p: -.15 }, { t: 1, N: [30, 136, 20], p: 0, y: 0, l: 0, x: 0, h: 0 }] },
   // hands on the hips, looking over what has been done
   hips: { T: 4, k: [{ t: 0, N: [-2, 130, 27], F: [-2, 130, -27], d: [1, 0, 0], e: [0, 1, 0], p: .06, y: -.07, l: 0, x: 0, h: .04 }, { t: .5, y: .08, x: 2 }, { t: 1, y: -.07, x: 0 }] },
 };
 // what is carried moves with the chest: where the hands are, where the thing itself is, and how it lies
 export const LOAD = {
   axe: { N: [28, 146, 23], d: [-.62, .77, .06], e: [.7, .6, 0] }, tool: { N: [16, 112, 27], d: [.8, -.5, .1], e: [0, -1, 0] }, pail: { F: [6, 111, -30], N: null },
-  basket: { N: [35, 116, 18], F: [35, 116, -18], at: [38, 112, 0] }, beam: { N: [26, 196, 31], at: [2, 200, 29] }, beam2: { N: [26, 196, 31], at: [2, 200, 29] }, jar: { N: [17, 209, 31], at: [-2, 204, 27] }, nest: { N: [36, 130, 10], F: [36, 130, -10], at: [42, 137, 0] }, sheaf: { N: [33, 122, 16], F: [32, 116, -18], at: [36, 128, 0] }, pitch: { N: [16, 112, 27], F: [6, 111, -30], d: [.8, -.5, .1], e: [0, -1, 0] }, stone: { N: [31, 118, 15], F: [31, 118, -15], at: [36, 122, 0] },
+  basket: { N: [35, 116, 18], F: [35, 116, -18], at: [38, 112, 0] }, beam: { N: [26, 196, 31], at: [2, 200, 29] }, beam2: { N: [26, 196, 31], at: [2, 200, 29] }, jar: { N: [17, 209, 31], at: [-2, 204, 27] }, nest: { N: [36, 130, 10], F: [36, 130, -10], at: [42, 137, 0] }, sheaf: { N: [33, 122, 16], F: [32, 116, -18], at: [36, 128, 0] }, pitch: { N: [16, 112, 27], F: [6, 111, -30], d: [.8, -.5, .1], e: [0, -1, 0] }, stone: { N: [31, 118, 15], F: [31, 118, -15], at: [36, 122, 0] }, bricks: { N: [33, 104, 17], F: [33, 104, -17], at: [37, 118, 0] }, clay: { N: [35, 116, 18], F: [35, 116, -18], at: [38, 112, 0] },
 };
 const lerp = (a, b, t) => a+(b-a)*t, FIELDS = ['N', 'F', 'd', 'e'], NUMS = ['p', 'y', 'l', 'x', 'h'];
 // every moment is written out in full once: what a moment does not say has not changed since the one before
@@ -70,6 +74,8 @@ export function tool(kind, { solid, rod, box }) { const p = [];
 export function burden(kind, { solid, rod, box, tint, R, rr }) { const p = [], ball = (r, c, at, s) => ({ g: new THREE.IcosahedronGeometry(r, 1), c, at, s });
   if (kind === 'pail') { p.push({ g: new THREE.CylinderGeometry(.13, .10, .22, 10, 1, true), c: [.50, .34, .20], at: [0, -.30, 0] }, { g: new THREE.CylinderGeometry(.10, .10, .015, 10), c: [.44, .30, .18], at: [0, -.41, 0] }, { g: new THREE.CylinderGeometry(.12, .12, .012, 10), c: [.07, .05, .05], at: [0, -.23, 0] }, rod([-.125, -.20, 0], [-.04, 0, 0], .008, ROPE), rod([.125, -.20, 0], [.04, 0, 0], .008, ROPE), rod([-.04, 0, 0], [.04, 0, 0], .009, ROPE)); }
   if (kind === 'basket') { p.push({ g: new THREE.CylinderGeometry(.21, .15, .22, 11, 1), c: [.66, .47, .27], at: [0, 0, 0] }, { g: new THREE.TorusGeometry(.21, .018, 5, 14), c: [.52, .35, .18], at: [0, .11, 0], r: [Math.PI/2, 0, 0] }); for (let i = 0; i < 15; i++) { const a = i*2.4, d = .045*Math.sqrt(i); p.push(ball(.052, [[.86, .64, .24], [.70, .22, .16], [.55, .62, .24]][i%3], [Math.cos(a)*d, .125+rr(0, .03), Math.sin(a)*d])); } }
+  if (kind === 'clay') p.push({ g: new THREE.CylinderGeometry(.21, .15, .22, 11, 1), c: [.60, .43, .25], at: [0, 0, 0] }, ball(.19, [.46, .32, .21], [0, .1, 0], [1, .6, 1]), ball(.1, [.52, .37, .24], [.07, .19, .04]));
+  if (kind === 'bricks') for (let y = 0; y < 3; y++) for (const i of [-1, 1]) p.push(y%2 ? box(.36, .10, .17, [0, y*.108-.1, i*.092], tint([.80, .50, .31], rr(.8, 1.1))) : box(.17, .10, .36, [i*.092, y*.108-.1, 0], tint([.80, .50, .31], rr(.8, 1.1))));
   if (kind === 'beam') p.push(box(2.9, .15, .17, [0, 0, 0], [.62, .43, .26]), box(.012, .13, .15, [1.45, 0, 0], [.82, .64, .42]), box(.012, .13, .15, [-1.45, 0, 0], [.82, .64, .42]));
   if (kind === 'jar') p.push({ g: new THREE.LatheGeometry([[.05, 0], [.13, .07], [.155, .17], [.11, .28], [.055, .32], [.075, .37]].map(q => new THREE.Vector2(...q)), 12), c: [.70, .42, .26], at: [0, 0, 0] });
   if (kind === 'stone') p.push({ g: new THREE.IcosahedronGeometry(.19, 0), c: [.52, .48, .43], at: [0, 0, 0], s: [1.2, .8, 1] });
