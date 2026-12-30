@@ -78,7 +78,5 @@ export const brothers = [
     await S.v('And to Seth, to him also there was born a son; and he called his name Enos:', 'Genesis 4:26'); await S.goto('Go up to the heap of stones, where Seth is waiting', [ABEL[0]+.5, ABEL[1]+2.3], 1.6);
     S.look(ABEL); await S.each('Light the fire', [{ at: ABEL, glow: '#ffb050', verb: 'Light', async on() { F.burn('abel'); await S.wait(1.6); } }]); S.film(1); S.focus(ABEL, 1); S.kneel(1); S.bow('seth', 1); await S.wait(2.4);
     await S.v('then began men to call upon the name of the LORD.', 'Genesis 4:26'); await S.n('They had no garden, and they could not see him walking among the trees. But they called, and he heard.'); await S.wait(1); S.black(1, 3); await S.wait(3.2);
-    await S.n('You lift your hand from the page. You are the reader again, and your face is wet.'); await S.v('Blessed are they that do his commandments, that they may have right to the tree of life, and may enter in through the gates into the city.', 'Revelation 22:14');
-    await S.n('That is the last page of the book. Between here and there is everything.'); S.end();
   } },
 ];

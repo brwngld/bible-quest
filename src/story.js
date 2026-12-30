@@ -3,6 +3,7 @@
 import { SPOT } from './shape.js';
 import { creation } from './genesis1.js';
 import { brothers } from './brothers.js';
+import { noah } from './noah.js';
 
 // places are [x, z] on the one earth of shape.js; north is -z
 export const LIGHTS = [
@@ -162,9 +163,10 @@ const garden = [
     await S.n('The gate is shut. But the promise went out through it with them.');
   } },
   ...brothers,
+  ...noah,
   { title: 'Walk in the garden', async run(S) { S.set({ who: 'reader', at: [LIFE[0]-3, LIFE[1]+15], to: LIFE, beasts: 1 }); S.company([LIFE[0]+3, LIFE[1]+6]); S.film(0); S.black(0, 1.5); await S.n('The garden as it was. Walk as long as you like. Seven lights are hidden here, one for each day of creation.'); if (S.lights() < 7) { S.goal('Find the seven lights of creation'); await S.until(() => S.lights() >= 7); S.goal(''); await S.wait(9); await S.n('That is all seven. You have walked through every day of the first week.'); await S.v('O LORD, how manifold are thy works! in wisdom hast thou made them all: the earth is full of thy riches.', 'Psalm 104:24'); } S.goal('Walk as long as you like'); await new Promise(() => {}); } },
   { title: 'Explore the world', async run(S) { S.world('full'); S.fly(); await S.wait(1); await S.n('This is the earth as it was on the seventh day. Nothing here is broken yet.'); await S.explore('Explore the land and the sea'); } },
 ];
 
-export const EDEN = creation.length, EAST = EDEN+7, LAST = EAST+brothers.length-1, ROAM = LAST+1, WORLD = LAST+2; // where the garden begins, the first chapter outside it, the last chapter, free walking, and free flight over the whole earth
+export const EDEN = creation.length, EAST = EDEN+7, NOAH = EAST+brothers.length, LAST = NOAH+noah.length-1, ROAM = LAST+1, WORLD = LAST+2; // where the garden begins, the first chapter outside it, the last chapter, free walking, and free flight over the whole earth
 export const chapters = [...creation, ...garden];
