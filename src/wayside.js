@@ -2,7 +2,7 @@
 // They belong to whoever is walking before the fall (Adam, or the reader), and never hold up the story.
 // `v` lines are scripture (King James Version, word for word); `n` lines are the narrator's own words. After a change, record the voice again.
 import { THREE, glowCard } from './garden.js';
-import { EDEN } from './shape.js';
+import { EDEN, TRAIL, toTrail } from './shape.js';
 const { sin, cos, abs, min, max, hypot, atan2, PI } = Math, TAU = PI*2, clamp = (v, a=0, b=1) => max(a, min(b, v));
 
 // where: [x, z] on the one earth of shape.js; north is -z. S is what any chapter can do (main.js); W, below, is what only a wayside can do
@@ -38,9 +38,16 @@ export const WAYS = [
     await S.v('What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?', 'Luke 15:4');
     await S.v('we are his people, and the sheep of his pasture.', 'Psalm 100:3'); W.scene(0);
   } },
-  { k: 'hill', name: 'The high hills', west: 1, x: -57, z: -147, how: 'Go south-west, to the foot of the snow', async run(S, W) {
-    await S.n('The hills go up in front of you, higher than anything you have seen. There is a way to the top, if you keep on.');
-    await W.goto('Climb to the highest place', [-42, -97], 2); W.scene(1); W.view(1); await S.wait(2);
+  { k: 'hill', name: 'The high hills', west: 1, x: -57, z: -147, how: 'Go south-west, to the foot of the mountain. A trail goes up from the wide pasture', make(W) { W.beast('goat', 'goat', TRAIL[36][0], TRAIL[36][1]); [[171, .9], [173, -1.1], [176, .6]].forEach(([n, s], i) => W.beast('kid'+i, 'goat', TRAIL[n][0]+s, TRAIL[n][1]+s*.4, [.95, .62, .8][i])); }, async run(S, W) {
+    await S.n('The hills go up in front of you, higher than anything you have seen. But there is a path. The wild goats have worn it with their feet, and one of them is waiting for you.');
+    W.guide('goat', 99); await W.along('Follow the goat up the mountain', 95);
+    await W.each('Drink from the spring', [{ at: [-15.6, -105.4], glow: '#bfe9ff', verb: 'Drink', async on() { W.scene(1); W.look([-20, -106], 1); W.drink(1); await S.wait(2.4); } }]);
+    await S.v('He watereth the hills from his chambers: the earth is satisfied with the fruit of thy works.', 'Psalm 104:13'); W.drink(0); W.scene(0);
+    W.guide('goat', 124); await W.along('Go on round the mountain', 122); W.scene(1); W.view(1, [4, 30]); await S.wait(2);
+    await S.n('Far below you is the first shore, and past it the great sea. From here you cannot see any end to it.'); W.view(0); W.scene(0);
+    W.guide('goat', 166); await W.along('Go up through the narrow pass', 163); W.scene(1); W.look([TRAIL[172][0], TRAIL[172][1]], 1); await S.wait(1.6);
+    await S.v('The high hills are a refuge for the wild goats; and the rocks for the conies.', 'Psalm 104:18'); W.scene(0);
+    W.guide('goat', TRAIL.length-4); await W.along('Climb to the highest place', TRAIL.length-1); W.scene(1); W.view(1); await S.wait(2);
     await S.v('I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.', 'Psalm 121:1-2');
     await S.n('From up here you can see the garden, and the four rivers, and the sea shining all round the edge of the world.');
     await S.v('In his hand are the deep places of the earth: the strength of the hills is his also.', 'Psalm 95:4'); W.view(0); W.scene(0);
@@ -81,7 +88,9 @@ export function buildWays({ cre, eden, save, store, stage, snd, goal, line }) {
   const W = g => { const live = p => new Promise(r => p.then(v => { if (g === gen) r(v); })), add = t => new Promise(end => eden.add({ ...t, x: t.at?.[0], z: t.at?.[1], end }, eden.sides)); return {
     each: (text, list) => live((async () => { goal(text); await Promise.all(list.map(add)); if (g !== gen) return; clear(); goal(''); })()),
     goto: (text, at, r) => live((async () => { goal(text); await add({ at, r, glow: '#ffe09a', walk: true }); if (g !== gen) return; clear(); goal(''); snd.sfx('chime'); })()),
-    scene(v) { eden.film = v; eden.held = v; eden.focus = eden.pair = null; }, look(at, high) { P.face = at; eden.focus = at; eden.high = high; }, sit(v) { eden.me.act = v ? 'sit' : null; }, night(v) { dark = !!v; cre.night(v, 5); }, gaze(v) { eden.gaze = v; }, view(v) { eden.view = v; }, pet: k => pets[k], pair(k) { const o = pets[k]; eden.focus = null; eden.pair = o; P.face = [o.x, o.z]; }, gather(list) { const c = cos(P.a), s = sin(P.a); list.forEach(([k, f, r]) => { const i = eden.flock.indexOf(pets[k]); if (i >= 0) eden.flock.splice(i, 1); still(pets[k], P.x+c*f-s*r, P.z+s*f+c*r, 60); pets[k].trot = 1; pets[k].haste = 1.5; pets[k].eye = { x: P.x, z: P.z }; }); }, here: (d = 1) => [P.x+cos(P.a)*d, P.z+sin(P.a)*d],
+    // along the trail: the arrow shows the next bend, not the straight way through the rock
+    along: (text, n) => live((async () => { goal(text); const [x, z] = TRAIL[n]; await add({ at: [x, z], r: 2.6, glow: '#ffe09a', walk: true, trail: n }); if (g !== gen) return; clear(); goal(''); snd.sfx('chime'); })()), guide(k, n) { R.lead = { k, n, at: R.lead?.at ?? toTrail(pets[k].x, pets[k].z).n }; }, drink(v) { eden.me.act = v ? 'tend' : null; },
+    scene(v) { eden.film = v; eden.held = v; eden.focus = eden.pair = null; }, look(at, high) { P.face = at; eden.focus = at; eden.high = high; }, sit(v) { eden.me.act = v ? 'sit' : null; }, night(v) { dark = !!v; cre.night(v, 5); }, gaze(v) { eden.gaze = v; }, view(v, at) { eden.view = v && at ? { yaw: atan2(P.x-at[0], P.z-at[1]), p: -.24 } : v; }, pet: k => pets[k], pair(k) { const o = pets[k]; eden.focus = null; eden.pair = o; P.face = [o.x, o.z]; }, gather(list) { const c = cos(P.a), s = sin(P.a); list.forEach(([k, f, r]) => { const i = eden.flock.indexOf(pets[k]); if (i >= 0) eden.flock.splice(i, 1); still(pets[k], P.x+c*f-s*r, P.z+s*f+c*r, 60); pets[k].trot = 1; pets[k].haste = 1.5; pets[k].eye = { x: P.x, z: P.z }; }); }, here: (d = 1) => [P.x+cos(P.a)*d, P.z+sin(P.a)*d],
     follow(k) { eden.flock.push(pets[k]); }, stay(k, x, z, mode) { const o = pets[k], i = eden.flock.indexOf(o); if (i >= 0) eden.flock.splice(i, 1); o.haste = 0; still(o, x ?? o.x, z ?? o.z, 60); if (mode) o.then = mode; },
     plant(cell, x, z, h) { if (save.world.plants && !save.world.plants.some(p => hypot(p[1]-x, p[2]-z) < 1)) save.world.plants.push([cell, x, z, h, 0]); land.plant(cell, x, z, h, 0, land.u.clock.value); store(); },
     call(ks, x = P.x, z = P.z) { for (let i = 0; i < 5; i++) eden.spark(x+cos(i*1.3)*.8, H(x, z)+.3, z+sin(i*1.3)*.8, '#ffe9a0'); ks.forEach((k, i) => { const b = P.a+(i-(ks.length-1)/2)*.75, X = P.x+cos(b)*1.8, Z = P.z+sin(b)*1.8; pets[k].want = { x: X, z: Z, a: b+PI }; }); }, free() { for (const k in pets) if (pets[k].want) { pets[k].spot = pets[k].want; pets[k].want = null; } },
@@ -94,10 +103,10 @@ export function buildWays({ cre, eden, save, store, stage, snd, goal, line }) {
   function glade(x, z) { let best = [x, z], far = 0; for (let a = -9; a <= 9; a += 1.5) for (let b = -9; b <= 9; b += 1.5) { let d = 9; land.near(x+a, z+b, (u, v) => { d = min(d, hypot(u-x-a, v-z-b)); }); if (d > far+.01) { far = d; best = [x+a, z+b]; } } return best; }
   const maker = { glade, beast(k, kind, x, z, s = 1) { pets[k] = cre.beast(kind, x, z, { wide: 1.5, s }); }, bird(k, x, z) { pets[k] = cre.bird('dove', x, H(x, z)+7, z, { ring: 6 }); } };
   // leaving a chapter, or walking away from an unfinished quest, puts everything back as it was
-  function stop(kind) { gen++; R.on = null; clear(); goal(''); eden.flock.length = 0; eden.gaze = eden.view = 0; if (eden.held) { eden.held = 0; eden.film = 0; eden.focus = eden.pair = null; } if (dark) { dark = false; cre.night(0, 3); } if (kind !== 'keep') home(); }
+  function stop(kind) { gen++; R.on = null; if (R.lead && kind === 'keep') still(pets[R.lead.k], pets[R.lead.k].x, pets[R.lead.k].z, 60); R.lead = null; clear(); goal(''); eden.flock.length = 0; eden.gaze = eden.view = 0; if (eden.held) { eden.held = 0; eden.film = 0; eden.focus = eden.pair = null; } if (dark) { dark = false; cre.night(0, 3); } if (kind !== 'keep') home(); }
   const may = () => eden.on && !eden.shut && !eden.out && (eden.role === 'adam' || eden.role === 'reader');
   async function start(w) { const g = ++gen, S = stage(); R.on = w; R.mark = null; P.v = 0; S.card(w.name, got.includes(w.k) ? 'Found' : 'A place outside the garden'); snd.sfx('chime'); await w.run(S, W(g)); if (g !== gen) return; got.push(w.k); store(); S.toast(`Quest finished. ${got.length} of ${WAYS.length} outside the garden`); const all = got.length === WAYS.length; stop('keep'); if (all) { await S.wait(2); await ALL(S); } }
-  function step() { follow();
+  function step() { follow(); guide();
     if (!may()) { if (R.on) stop(); else if (made) home(); return; } const out = hypot(P.x-EDEN.x, P.z-EDEN.z);
     if (made && !R.on && hypot(P.x-made.x, P.z-made.z) > 75) home();
     if (R.on) { if (hypot(P.x-R.on.x, P.z-R.on.z) > 110 && !line() && !eden.busy) { stage().toast(`${R.on.name} will wait for you`); stop(); } return; }
@@ -107,9 +116,11 @@ export function buildWays({ cre, eden, save, store, stage, snd, goal, line }) {
       if (d < 7) { if (R.near !== w) { R.near = w; if (got.includes(w.k)) stage().toast(w.name); else { start(w); return; } } } else if (R.near === w && d > 12) R.near = null; }
     // the seven places of the earth can be found on foot as well as from the air
     const found = save.world.found ||= []; for (const p of cre.places) if (!p.under && !found.includes(p.k) && hypot(P.x-p.x, P.z-p.z) < p.d*.6) { found.push(p.k); store(); const S = stage(); snd.sfx('chime'); S.soft(p.t, p.r); S.toast(`${p.name}. ${found.length} of 7 places found`); } }
+  // the goat keeps a little ahead on the trail, and stops to look back when it is not followed
+  const guide = () => { const L = R.lead, o = L && pets[L.k]; if (!o) return; const me = toTrail(P.x, P.z), want = me.d < 16 ? min(L.n, max(L.at, me.n+5.5)) : L.at, on = toTrail(o.x, o.z).n; L.at = want; const i = Math.floor(min(want, on+2.5)), [x, z] = TRAIL[i]; o.guest = .6; if (want-on > 1) { o.tx = x; o.tz = z; o.wait = 0; o.eye = undefined; o.mode = null; o.trot = P.v > 2.6 || want-on > 5 ? 1 : 0; o.haste = P.v > 2.6 ? 2.6 : o.trot ? 1.2 : 2; } else { o.tx = o.x; o.tz = o.z; o.wait = .3; o.trot = 0; o.eye = { x: P.x, z: P.z }; if (o.mode === 'lie') o.mode = 'up'; } };
   const follow = () => eden.flock.forEach((o, i) => { const d = hypot(P.x-o.x, P.z-o.z), gap = 1.9+i*.9; o.guest = .6; o.eye = { x: P.x, z: P.z }; if (d > gap+.7) { const a = P.a+(i-(eden.flock.length-1)/2)*.6; o.tx = P.x-cos(a)*gap; o.tz = P.z-sin(a)*gap; o.wait = 0; o.trot = d > 3.6 ? 1 : 0; o.haste = d > 7 ? 3 : d > 3.6 ? 2.4 : 1.6; } else { o.tx = o.x; o.tz = o.z; o.wait = .3; if (o.mode === 'lie') o.mode = 'up'; } });
   function draw(t, yaw) { const ok = may(); WAYS.forEach((w, i) => { const m = lights[i], d = hypot(w.x-cre.eye.x, w.z-cre.eye.z), on = ok && !R.on && !got.includes(w.k); m.visible = on && d > 5; if (m.visible) { m.rotation.y = yaw; m.setGlow(clamp((d-5)/14)*(R.mark === w ? .95 : .5+.1*sin(t*1.6+i))); } }); for (const k in pets) { const o = pets[k]; if (o.then && o.v < .1 && hypot(o.x-o.tx, o.z-o.tz) < 1.2) o.mode = o.then; } }
   // where the arrow points: to the quest, or to the place marked on the map
-  R.next = () => { const l = eden.sides.filter(t => !t.done).map(eden.at); if (R.on) return l.length ? l : null; if (R.mark) return [R.mark]; if (eden.role === 'reader' && !eden.targets.length && hypot(P.x-EDEN.x, P.z-EDEN.z) > 68) { const w = WAYS.filter(w => !got.includes(w.k)); return w.length ? w : null; } return null; };
+  R.next = () => { const l = eden.sides.filter(t => !t.done).map(eden.at); if (R.on && l[0]?.trail) { const t = toTrail(P.x, P.z); return [t.d > 14 || t.n > l[0].trail-6 ? l[0] : (([x, z]) => ({ x, z }))(TRAIL[Math.floor(t.n)+6])]; } if (R.on) return l.length ? l : null; if (R.mark) return [R.mark]; if (eden.role === 'reader' && !eden.targets.length && hypot(P.x-EDEN.x, P.z-EDEN.z) > 68) { const w = WAYS.filter(w => !got.includes(w.k)); return w.length ? w : null; } return null; };
   return Object.assign(R, { step, draw, stop, may, got, start, get made() { return made; }, pets });
 }
