@@ -1,7 +1,7 @@
 // Genesis 4: two brothers, two offerings, a field, and another seed.
 // `S.v` lines are scripture (King James Version, word for word); `S.n` lines are the narrator's own words. After a change, record the voice again.
 import { FIELD } from './fields.js';
-const { camp: CAMP, till: TILL, abel: ABEL, cain: CAIN, graze: GRAZE, nod: NOD } = FIELD, OUT = { out: 1, coat: 'skin' };
+const { camp: CAMP, till: TILL, abel: ABEL, cain: CAIN, graze: GRAZE, barn: BARN, nod: NOD } = FIELD, OUT = { out: 1, coat: 'skin' };
 const dig = (S, F, n = 4) => [0, 1, 2, 3].slice(0, n).map(i => ({ at: F.spot(i), glow: '#d8a870', verb: 'Dig', i }));
 
 export const brothers = [
@@ -14,12 +14,12 @@ export const brothers = [
     await S.v('And Adam knew Eve his wife; and she conceived, and bare Cain, and said, I have gotten a man from the LORD.', 'Genesis 4:1');
     await S.n('Nobody has ever held a child before. You count his fingers, and you wonder whether he is the one who was promised.');
     await S.v('And she again bare his brother Abel.', 'Genesis 4:2'); S.black(1, 1.2); await S.wait(1.4);
-    S.set({ ...OUT, who: 'abel', at: [204, -220], to: GRAZE, fall: .1 }); F.open(); F.camp(); F.furrows(2); S.black(1); await S.wait(.2); S.black(0, 1); S.card('Abel', 'The younger brother'); const sheep = F.sheep(5, 1); c = 0;
+    S.set({ ...OUT, who: 'abel', at: [214, -220], to: GRAZE, fall: .1 }); F.open(); F.camp(); F.furrows(2); S.black(1); await S.wait(.2); S.black(0, 1); S.card('Abel', 'The younger brother'); const sheep = F.sheep(5, 1); c = 0;
     await S.v('And Abel was a keeper of sheep, but Cain was a tiller of the ground.', 'Genesis 4:2');
     await S.each('Gather your sheep', sheep.map(o => ({ at: [o.x, o.z], o, verb: 'Call', async on() { F.call(o); S.toast(`${++c} of 5 sheep`); await S.wait(.3); } })));
-    await S.goto('Lead them to the good grass', [212, -219], 3); F.rest(214, -218); await S.v('He maketh me to lie down in green pastures: he leadeth me beside the still waters.', 'Psalm 23:2');
+    await S.goto('Lead them to the good grass', [223, -213], 3); F.rest(225, -211.5); await S.v('He maketh me to lie down in green pastures: he leadeth me beside the still waters.', 'Psalm 23:2');
     await S.n('They know your voice. In the next field your brother is bent over his furrows, and he does not look up.'); S.black(1, 1); await S.wait(1.2);
-    S.set({ ...OUT, who: 'cain', at: [TILL[0]-9, TILL[1]+3], to: TILL, fall: .1 }); F.open(); F.camp(); F.furrows(1); F.sheep(5); S.stand('abel', 218, -221.5, GRAZE); S.black(1); await S.wait(.2); S.black(0, 1); S.card('Cain', 'The elder brother'); c = 0;
+    S.set({ ...OUT, who: 'cain', at: [TILL[0]-9, TILL[1]+3], to: TILL, fall: .1 }); F.open(); F.camp(); F.furrows(1); F.sheep(5); S.stand('abel', 221.5, -215.5, GRAZE); S.black(1); await S.wait(.2); S.black(0, 1); S.card('Cain', 'The elder brother'); c = 0;
     await S.each('Sow the four furrows', dig(S, F).map(t => ({ ...t, verb: 'Sow', glow: '#c8f09a', async on() { await S.work('pick', 1.3); F.row(t.i, 2); S.toast(`${++c} of 4 sown`); } })));
     await S.n('You sow, and then you wait. The rain comes, and the sun, and none of that is your doing.'); for (let i = 0; i < 4; i++) F.row(i, 3); await S.wait(2.6); c = 0;
     await S.each('Bring in the harvest', dig(S, F).map(t => ({ ...t, verb: 'Reap', glow: '#ffd060', async on() { await S.work('tend', 1.5); F.row(t.i, 4); F.sheaves(t.i); S.toast(`${++c} of 4 cut`); } })));
@@ -67,14 +67,14 @@ export const brothers = [
     await S.v('And Cain went out from the presence of the LORD, and dwelt in the land of Nod, on the east of Eden.', 'Genesis 4:16'); S.black(1, 1.6); await S.wait(1.8);
   } },
   { title: 'Another seed', quest: 'Call upon the name of the LORD', ref: 'Genesis 4:25-26', async run(S) {
-    const F = S.field; S.set({ ...OUT, who: 'eve', at: [205, -219], to: GRAZE, fall: .55, dusk: .6 }); F.open(); F.camp(); F.furrows(5); F.altar('abel'); F.altar('cain'); const sheep = F.sheep(4, 1); S.tense(1); S.black(1); await S.wait(.2); S.black(0, 1.8); S.card('Another seed', 'Genesis 4:25-26'); let c = 0;
+    const F = S.field; S.set({ ...OUT, who: 'eve', at: [213, -220], to: GRAZE, fall: .55, dusk: .6 }); F.open(); F.camp(); F.furrows(5); F.altar('abel'); F.altar('cain'); const sheep = F.sheep(4, 1); S.tense(1); S.black(1); await S.wait(.2); S.black(0, 1.8); S.card('Another seed', 'Genesis 4:25-26'); let c = 0;
     await S.n('You have lost both your sons in one day. And somebody still has to bring in the sheep.');
     await S.each('Gather Abel’s sheep', sheep.map(o => ({ at: [o.x, o.z], o, verb: 'Call', async on() { F.call(o); S.toast(`${++c} of 4 sheep`); await S.wait(.3); } })));
-    await S.goto('Bring them home', [CAMP[0]+6, CAMP[1]+2.5], 2.6); F.rest(CAMP[0]+8, CAMP[1]+4); await S.v('The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.', 'Psalm 34:18'); S.black(1, 1.6); await S.wait(1.8);
+    await S.goto('Bring them home to the barn', [BARN[0]+5.4, BARN[1]+3.1], 1.8); F.fold(); S.look(BARN); S.focus(BARN, 1); S.toast('They know the way in'); for (let i = 0; i < 40 && !F.folded; i++) await S.wait(.4); S.focus(null); await S.each('Shut the gate behind them', [{ at: [BARN[0]+4.5, BARN[1]], glow: '#ffd060', verb: 'Shut', async on() { F.shutGate(); await S.work('pick', 1.2); } }]); S.focus(BARN, 1); await S.wait(1.4); await S.v('The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.', 'Psalm 34:18'); S.black(1, 1.6); await S.wait(1.8); S.focus(null);
     S.set({ ...OUT, who: 'eve', at: [CAMP[0]-1, CAMP[1]-.6], to: [CAMP[0]+4, CAMP[1]], fall: .1, dusk: .25 }); F.open(); F.camp(); F.furrows(2); F.altar('abel'); F.altar('cain'); F.hold('child'); S.other('adam', [CAMP[0]+.8, CAMP[1]-.3], 1); S.black(1); S.film(1); await S.wait(.3); S.black(0, 2); await S.wait(2);
     await S.v('And Adam knew his wife again; and she bare a son, and called his name Seth: For God, said she, hath appointed me another seed instead of Abel, whom Cain slew.', 'Genesis 4:25');
     await S.n('The promise did not die in the field.'); S.black(1, 1.2); await S.wait(1.4);
-    S.set({ ...OUT, who: 'eve', at: [CAMP[0]+3, CAMP[1]+.5], to: ABEL, fall: .1, dusk: .45 }); F.open(); F.camp(); F.furrows(3); F.altar('abel'); F.altar('cain'); F.sheep(4); S.other('adam', [CAMP[0]+1.4, CAMP[1]+1], 1); S.stand('seth', ABEL[0]+1.9, ABEL[1]-.9, ABEL); S.black(1); await S.wait(.2); S.black(0, 1);
+    S.set({ ...OUT, who: 'eve', at: [199, -220.5], to: ABEL, fall: .1, dusk: .45 }); F.open(); F.camp(); F.furrows(3); F.altar('abel'); F.altar('cain'); F.sheep(4); S.other('adam', [200.4, -219.3], 1); S.stand('seth', ABEL[0]+1.9, ABEL[1]-.9, ABEL); S.black(1); await S.wait(.2); S.black(0, 1);
     await S.v('And to Seth, to him also there was born a son; and he called his name Enos:', 'Genesis 4:26'); await S.goto('Go up to the heap of stones, where Seth is waiting', [ABEL[0]+.5, ABEL[1]+2.3], 1.6);
     S.look(ABEL); await S.each('Light the fire', [{ at: ABEL, glow: '#ffb050', verb: 'Light', async on() { F.burn('abel'); await S.wait(1.6); } }]); S.film(1); S.focus(ABEL, 1); S.kneel(1); S.bow('seth', 1); await S.wait(2.4);
     await S.v('then began men to call upon the name of the LORD.', 'Genesis 4:26'); await S.n('They had no garden, and they could not see him walking among the trees. But they called, and he heard.'); await S.wait(1); S.black(1, 3); await S.wait(3.2);
