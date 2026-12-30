@@ -2,7 +2,7 @@
 // each foot is planted on the ground and stays there until it is lifted, and every pose flows into the next.
 import { THREE, U, GRADE, again } from './garden.js'; import { MOVES } from './moves.js';
 const { sin, cos, abs, min, max, hypot, acos, atan2, exp, sign, floor, sqrt, PI } = Math, TAU = PI*2, clamp = (v, a=0, b=1) => max(a, min(b, v)), lerp = (a, b, t) => a+(b-a)*t, sm = t => (t = clamp(t))*t*(3-2*t), M4 = THREE.Matrix4, V3 = THREE.Vector3, Q4 = THREE.Quaternion, Zaxis = new V3(0, 0, 1);
-export const BODIES = ['adam_light','adam_leaf','adam_skin','eve_light','eve_leaf','eve_skin','adam_him','eve_her','adam_serpent','hart','lamb','lion','elephant','horse','ox','giraffe','camel','bear','leopard','eagle','gull','dove','whale','fish','amber'];
+export const BODIES = ['adam_light','adam_leaf','adam_skin','eve_light','eve_leaf','eve_skin','adam_him','eve_her','adam_serpent','adam_cain','adam_abel','adam_seth','hart','lamb','lion','elephant','horse','ox','giraffe','camel','bear','leopard','eagle','gull','dove','whale','fish','amber'];
 const VERT = `attribute vec3 nor; attribute vec4 col, bi, bw; uniform mat4 B[27]; uniform float flat_; varying vec3 vN, vC, vP, vR; varying float vA, vDepth;
 void main(){ mat4 m=B[int(bi.x)]*bw.x+B[int(bi.y)]*bw.y+B[int(bi.z)]*bw.z+B[int(bi.w)]*bw.w; vec4 w=modelMatrix*(m*vec4(position,1.)); w/=w.w; w.z=mix(modelMatrix[3].z,w.z,flat_); vP=w.xyz; vR=position; vN=normalize(mat3(modelMatrix)*(mat3(m)*nor)); vC=col.rgb; vA=col.a; vec4 e=viewMatrix*w; vDepth=-e.z; gl_Position=projectionMatrix*e; }`;
 const FRAG = `uniform vec4 tint; uniform float rad, coat, hazeK, cut, fur; varying vec3 vN, vC, vP, vR; varying float vA, vDepth; ${GRADE}

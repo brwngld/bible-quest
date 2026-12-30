@@ -2,6 +2,7 @@
 // `n` lines are the narrator's own words. Each chapter is saved when it begins.
 import { SPOT } from './shape.js';
 import { creation } from './genesis1.js';
+import { brothers } from './brothers.js';
 
 // places are [x, z] on the one earth of shape.js; north is -z
 export const LIGHTS = [
@@ -158,14 +159,12 @@ const garden = [
     S.look(SPOT.gate); S.gate(); await S.wait(3);
     await S.v('So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.', 'Genesis 3:24');
     await S.wait(1); S.black(1, 3); await S.wait(3);
-    await S.n('You lift your hand from the page. You are the reader again, and your face is wet.');
     await S.n('The gate is shut. But the promise went out through it with them.');
-    await S.v('Blessed are they that do his commandments, that they may have right to the tree of life, and may enter in through the gates into the city.', 'Revelation 22:14');
-    await S.n('That is the last page of the book. Between here and there is everything.'); S.end();
   } },
+  ...brothers,
   { title: 'Walk in the garden', async run(S) { S.set({ who: 'reader', at: [LIFE[0]-3, LIFE[1]+15], to: LIFE, beasts: 1 }); S.company([LIFE[0]+3, LIFE[1]+6]); S.film(0); S.black(0, 1.5); await S.n('The garden as it was. Walk as long as you like. Seven lights are hidden here, one for each day of creation.'); if (S.lights() < 7) { S.goal('Find the seven lights of creation'); await S.until(() => S.lights() >= 7); S.goal(''); await S.wait(9); await S.n('That is all seven. You have walked through every day of the first week.'); await S.v('O LORD, how manifold are thy works! in wisdom hast thou made them all: the earth is full of thy riches.', 'Psalm 104:24'); } S.goal('Walk as long as you like'); await new Promise(() => {}); } },
   { title: 'Explore the world', async run(S) { S.world('full'); S.fly(); await S.wait(1); await S.n('This is the earth as it was on the seventh day. Nothing here is broken yet.'); await S.explore('Explore the land and the sea'); } },
 ];
 
-export const EDEN = creation.length, LAST = EDEN+6, ROAM = EDEN+7, WORLD = EDEN+8; // where the garden begins, the last chapter, free walking, and free flight over the whole earth
+export const EDEN = creation.length, EAST = EDEN+7, LAST = EAST+brothers.length-1, ROAM = LAST+1, WORLD = LAST+2; // where the garden begins, the first chapter outside it, the last chapter, free walking, and free flight over the whole earth
 export const chapters = [...creation, ...garden];

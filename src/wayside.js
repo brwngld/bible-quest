@@ -95,7 +95,7 @@ export function buildWays({ cre, eden, save, store, stage, snd, goal, line }) {
   const maker = { glade, beast(k, kind, x, z, s = 1) { pets[k] = cre.beast(kind, x, z, { wide: 1.5, s }); }, bird(k, x, z) { pets[k] = cre.bird('dove', x, H(x, z)+7, z, { ring: 6 }); } };
   // leaving a chapter, or walking away from an unfinished quest, puts everything back as it was
   function stop(kind) { gen++; R.on = null; clear(); goal(''); eden.flock.length = 0; eden.gaze = eden.view = 0; if (eden.held) { eden.held = 0; eden.film = 0; eden.focus = eden.pair = null; } if (dark) { dark = false; cre.night(0, 3); } if (kind !== 'keep') home(); }
-  const may = () => eden.on && !eden.shut && (eden.role === 'adam' || eden.role === 'reader');
+  const may = () => eden.on && !eden.shut && !eden.out && (eden.role === 'adam' || eden.role === 'reader');
   async function start(w) { const g = ++gen, S = stage(); R.on = w; R.mark = null; P.v = 0; S.card(w.name, got.includes(w.k) ? 'Found' : 'A place outside the garden'); snd.sfx('chime'); await w.run(S, W(g)); if (g !== gen) return; got.push(w.k); store(); S.toast(`Quest finished. ${got.length} of ${WAYS.length} outside the garden`); const all = got.length === WAYS.length; stop('keep'); if (all) { await S.wait(2); await ALL(S); } }
   function step() { follow();
     if (!may()) { if (R.on) stop(); else if (made) home(); return; } const out = hypot(P.x-EDEN.x, P.z-EDEN.z);
