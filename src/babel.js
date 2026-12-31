@@ -1,6 +1,6 @@
 // Genesis 11: one language and one plain, brick for stone, a tower to reach heaven, and the day nobody understood anybody. Played as Peleg (Genesis 10:25).
 // `S.v` lines are scripture (King James Version, word for word); `S.n` lines are the narrator's own words. After a change, record the voice again.
-import { PLAIN } from './tower.js';
+import { SHINAR as PLAIN } from './tower.js';
 const OUT = { out: 1, coat: 'skin', who: 'peleg' }, on = (u, w) => [PLAIN.x+u, PLAIN.z+w], GOD = 'The LORD God';
 // how a piece of work goes on for as long as it is needed
 const go = (u, w, o = {}) => ({ go: on(u, w), ...o }), face = (u, w) => ({ face: on(u, w) });
@@ -135,7 +135,5 @@ export const babel = [
     await S.n('They wanted a name so that they would never be scattered. Now they are scattered, and this is the name.'); S.black(1, 2); await S.wait(2.2); T.view(null); S.tense(0);
     await S.n('But God is not finished with the families of the earth. You have a son, and you call him Reu. Four generations after him, a boy is born, and his name is Abram.');
     await S.v('and in thee shall all families of the earth be blessed.', 'Genesis 12:3', GOD);
-    await S.n('You lift your hand from the page. You are the reader again, and your face is wet.'); await S.v('Blessed are they that do his commandments, that they may have right to the tree of life, and may enter in through the gates into the city.', 'Revelation 22:14');
-    await S.n('That is the last page of the book. Between here and there is everything.'); S.end();
   } },
 ];
