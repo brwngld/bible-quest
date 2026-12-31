@@ -67,6 +67,8 @@ function mount(x, z, y) {
 }
 // how green a place is: 0 golden and dry, 1 lush
 const green = (x, z) => max(.94*(1-sm(50, 72, hypot(x-EDEN.x, z-EDEN.z))), clamp(.86+(fbm(x*.012+31, z*.012)-.47)*1.3-1.1*exp(-(((x+140)/64)**2)-((z+262)/62)**2)+(1-sm(45, 100, hypot(x-4, z+10)))*.6));
+// how green the same place is after the flood, in the days of Babel and Abram: a dry plain in the east, bare stony ground in the middle, thin hills in the west. Only beside water does it stay green
+export const later = (x, z, g) => { if (z > 0) return g; const n = fbm(x*.05+3, z*.05+9)-.47, wet = max(1-sm(3, 15, toStream(x, z)), 1-sm(24, 44, hypot(x-LAKE[0], z-LAKE[1])), x > LAKE[0] ? 1-sm(5, 18, abs(z-riverZ(x))) : 0, 1-sm(20, 40, hypot(x+72, z+206))), west = 1-sm(-100, -70, x), east = sm(60, 96, x); return clamp(max(min(g, .13+.2*west+.09*east+n*.42), wet*(.62+n*.6))); };
 export function makeEarth() {
   const h = new Float32Array(N*N), h0 = new Float32Array(N*N), g = new Float32Array(N*N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = X0+i*CELL, z = Z0+j*CELL; const y = h0[j*N+i] = raw(x, z); h[j*N+i] = x > -95 && x < 12 && z > -204 && z < -44 ? mount(x, z, y) : y; g[j*N+i] = green(x, z); }
   const read = a => (x, z) => { const u = clamp((x-X0)/CELL, 0, N-1.001), v = clamp((z-Z0)/CELL, 0, N-1.001), i = u|0, j = v|0, f = u-i, k = v-j, p = j*N+i; return lerp(lerp(a[p], a[p+1], f), lerp(a[p+N], a[p+N+1], f), k); };

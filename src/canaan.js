@@ -2,14 +2,14 @@
 // It stands on tower.js, which can set up its camp (tents, wells, ways round things) anywhere; here are the things only Abram has: oaks, altars, camels that carry, flocks, and the lamp that passed.
 import { THREE, Card, glowCard } from './garden.js';
 const { sin, cos, max, min, abs, hypot, atan2, PI } = Math, clamp = (v, a=0, b=1) => max(a, min(b, v)), lerp = (a, b, t) => a+(b-a)*t;
-export const HARAN = { x: 168, z: -112 }, SICHEM = { x: -142, z: -246 }, HILL = { x: -112, z: -214 };
+export const HARAN = { x: 168, z: -112 }, SICHEM = { x: -142, z: -246 }, HILL = { x: -112, z: -214 }, MAMRE = { x: -165, z: -194 };
 const WOOD = [.42, .29, .18], STONE = [.60, .55, .48], ROPE = [.80, .68, .46];
 export function buildCanaan({ cre, eden, art }) {
   const { scene, land, eye } = cre, T = eden.tower, F = eden.fields, { solid, rod, box, tint, drop, rr } = F.kit, G = land.earth.H;
   let on = false, oaks = [], own = [], camels = [], stars = [], lamp = null;
   const spot = (u, w) => { const [x, z] = T.spot(u, w); return [x, G(x, z), z]; }, stone = (r, at, k = 1) => ({ g: new THREE.IcosahedronGeometry(r, 0), c: tint(STONE, rr(.75, 1.15)*k), at, s: [1.25, .8, 1.1], r: [rr(0, 3), rr(0, 3), rr(0, 3)] });
   const animal = (k, x, z, o) => { const b = cre.beast(k, x, z, o); own.push(b); return b; };
-  const L = { get tall() { return cre.cam.aspect < 1; },
+  const L = { ground: (u, w) => spot(u, w)[1], get tall() { return cre.cam.aspect < 1; },
     // clear: circles without wild trees [u, w, r]; worn: up to three circles where the grass is trodden away
     open(at, clear, worn = []) { T.open({ at, clear, worn }); on = true; },
     // a great oak: a thick trunk with roots, and a crown of leaves standing on it
