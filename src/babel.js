@@ -24,7 +24,7 @@ export const babel = [
     T.put('basket', -9.6, -10.2); T.put('basket', 5.4, -9.4); T.put('sheaf', -10.4, 7.8); T.put('sheaf', -11, 8.4);
     S.job('v1', [go(9, 11, { load: null }), { do: 'haul', s: 5, ...face(9, 9) }, { do: 'lift', load: 'jar', ...face(9, 9) }, go(5, -8, { load: 'jar' }), { do: 'lower', load: null, ...face(5.4, -9.4) }, { do: 'hips', s: 2 }]); S.job('m1', [{ do: 'stake', s: 7, ...face(-9.2, -4) }, { do: 'brow' }, go(-14.8, -3, { tool: null }), { do: 'stake', s: 6, ...face(-15.4, -3.6) }, go(-10, -3.6, { tool: null })]); S.job('m2', JOBS.carry('sheaf', [-10.8, 6.8], [-10.8, 8], [-10.6, -11], [-9.6, -10.2]));
     S.black(1); await S.wait(.3);
-    await S.n('The children of Noah had children, and those had children of their own. More than a hundred years after the flood, there were many people again.'); S.black(0, 2); S.card('One language', 'Genesis 11:1-2');
+    await S.n('The children of Noah had children, and those had children of their own. More than a hundred years after the flood, there were many people again.'); S.black(0, 1.3); S.card('One language', 'Genesis 11:1-2');
     await S.v('And the whole earth was of one language, and of one speech.', 'Genesis 11:1');
     await S.n('You are Peleg. Eber is your father, and Noah’s son Shem is his great-grandfather. Your name means division, and nobody knows yet what it will have to do with you.');
     await S.v('And unto Eber were born two sons: the name of one was Peleg; for in his days was the earth divided; and his brother’s name was Joktan.', 'Genesis 10:25');
@@ -38,7 +38,7 @@ export const babel = [
       { o: S.fig('m2'), glow: '#ffd060', verb: 'Greet', async on() { await talk('m2', () => S.n('He comes from the family of Japheth. He says there is room for everybody, and that nobody should ever have to walk again.')); S.job('m2', JOBS.carry('sheaf', [-10.8, 6.8], [-10.8, 8], [-10.6, -11], [-9.6, -10.2])); S.toast(`${++c} of 3 people`); } }]); c = 0;
     await S.each('Put up your tent: drive in the four pegs', home.pegs.map((p, i) => ({ at: p, glow: '#ffd060', verb: 'Drive in', async on() { home.peg(i); await S.near(p, .64); await S.do('stake', { n: 3, hit(k) { home.drive(i, k); } }); S.tool(); S.toast(`${++c} of 4 pegs`); } }))); S.sound('creak', 1); home.up(); await S.wait(1.6);
     S.shade(.2, 4); S.dusk(.75, 5); await S.n('God had told Noah and his sons to fill the whole earth. But the ground here is flat and soft, and there is water, and that night nobody talks about going on.');
-    await S.v('And you, be ye fruitful, and multiply; bring forth abundantly in the earth, and multiply therein.', 'Genesis 9:7', GOD); S.black(1, 1.6); await S.wait(1.8);
+    await S.v('And you, be ye fruitful, and multiply; bring forth abundantly in the earth, and multiply therein.', 'Genesis 9:7', GOD); S.black(1, 1); await S.wait(1.2);
   } },
   { title: 'Brick for stone', quest: 'Make bricks, and burn them hard', ref: 'Genesis 11:3', async run(S) {
     const T = S.tower; S.set({ ...OUT, at: on(-9, 13), to: on(-14, 19), fall: .1, dusk: .1 }); T.open(); const { kiln } = yard(T, false); T.tent(-10, -8, .3); T.tent(5, -12, -.2, [.42, .33, .24]); T.tent(15, -5, 1.4, [.36, .27, .21]); T.house(-22, -6, Math.PI/2); T.house(23, -4, -Math.PI/2);
@@ -46,7 +46,7 @@ export const babel = [
     const joktan = { at: [-3.4, 18.4], m: T.mould(-3.4, 18.4, true) };
     S.stand('eber', ...on(-22.6, 18.4), on(...PIT)); S.stand('joktan', ...on(-3.4, 17.3), on(...joktan.at)); S.stand('m1', ...on(-17.8, 22.6), on(...PIT)); S.stand('v1', ...on(21, 18.8), on(...POT)); S.stand('v2', ...on(1, 20.4), on(1, 22)); S.stand('m2', ...on(12, 14), on(...KILN));
     S.job('eber', JOBS.digger([-21.4, 18.6], [-20.4, 19.4])); S.job('joktan', [go(-3.4, 17.4), { do: 'tend', s: 8, ...face(-3.4, 18.4) }, { do: 'brow' }, { do: 'hips', s: 3 }]); S.job('m1', JOBS.carry('clay', [-17.4, 22.5], [-16.8, 21.6], [-14.6, 21.2], [-14.6, 22.4])); S.job('v1', JOBS.stir([21, 18.75], POT)); S.job('v2', JOBS.carry('bricks', [1, 21], [1, 22.4], [9.4, 19.8], [9.4, 21])); S.job('m2', [go(17.4, 21.6, { load: null }), { do: 'lift', load: 'beam', ...face(18, 22.4) }, go(12, 22.4, { load: 'beam' }), { do: 'lower', load: null, ...face(13, 21.6) }, { do: 'hips', s: 3 }]);
-    S.black(1); await S.wait(.2); S.black(0, 1.5); S.card('Brick for stone', 'Genesis 11:3');
+    S.black(1); await S.wait(.2); S.black(0, 0.98); S.card('Brick for stone', 'Genesis 11:3');
     await S.n('There is no stone in this plain. You can dig all day and find only clay. So people begin to talk to one another.');
     await S.v('And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter.', 'Genesis 11:3');
     const straw = T.straw([[-26, 9], [-28, 13.5], [-25.4, 14.6]]);
@@ -63,30 +63,30 @@ export const babel = [
     await S.each('Fetch bricks that have dried in the sun', [{ at: on(-3, 20.6), glow: '#ffb070', verb: 'Lift', async on() { await S.near(on(-3, 20.7), 0, on(-3, 23)); await S.do('lift', { load: 'bricks' }); } }]);
     await S.each('Set them in the kiln', [{ at: on(14, 21.6), glow: '#ffb070', verb: 'Set', async on() { await S.near(on(14, 21.3), 0, kiln.face); await S.do('lower', { load: null }); } }]);
     await S.each('Light the kiln', [{ at: on(13.4, 21.6), glow: '#ff8a40', verb: 'Light', async on() { await S.near(on(13.6, 21.3), 0, kiln.face); await S.do('tend', { n: 1 }); kiln.light(); await S.wait(1.4); } }]); S.shade(.3, 3); S.dusk(.8, 4); await S.wait(2.4);
-    await S.n('The fire burns for days. In the evening you can see it from every tent on the plain.'); S.black(1, 1.2); await S.wait(1.4);
-    S.dusk(.1, .1); S.shade(.1, .1); T.stack(...STACK, 48); S.put(...on(11, 23.4), on(...KILN)); await S.wait(.3); S.black(0, 1.4);
+    await S.n('The fire burns for days. In the evening you can see it from every tent on the plain.'); S.black(1, 0.78); await S.wait(0.91);
+    S.dusk(.1, .1); S.shade(.1, .1); T.stack(...STACK, 48); S.put(...on(11, 23.4), on(...KILN)); await S.wait(.3); S.black(0, 0.91);
     await S.each('Stir the slime that will hold them together', [{ at: on(19.6, 18), glow: '#ffb070', verb: 'Stir', async on() { await S.near(on(19.5, 17.7), 0, on(...POT)); await S.do('stir', { n: 3 }); S.tool(); await S.do('lift', { load: 'pail' }); } }]);
-    await S.each('Try the first burnt bricks', [{ at: on(6, 18.2), glow: '#ffb070', verb: 'Strike', async on() { await S.near(on(6, 17.9), 0, on(...STACK)); S.load(); await S.do('hammer', { n: 3 }); S.tool(); } }]);
-    await S.n('It rings like a bell. It is red, and as hard as a stone, and every one is the same as the one before it. With bricks like these you could build anything.'); S.black(1, 1.4); await S.wait(1.6);
+    await S.each('Try the first burnt bricks', [{ at: on(6, 18.2), glow: '#ffb070', verb: 'Strike', async on() { await S.near(on(6, 17.9), 0, on(...STACK)); S.load(); await S.do('tap', { n: 3 }); S.tool(); } }]);
+    await S.n('It rings like a bell. It is red, and as hard as a stone, and every one is the same as the one before it. With bricks like these you could build anything.'); S.black(1, 0.91); await S.wait(1);
   } },
   { title: 'The tower', quest: 'Build it up, course after course', ref: 'Genesis 10:8-10; 11:4', async run(S) {
     const T = S.tower; let c = 0; const gap = (s, p) => ({ s, p }), hut = n => { yard(T, true); T.stack(...STACK, 48); T.stack(4, 18.4, 40); };
     // the first courses, on the ground
     S.set({ ...OUT, at: on(1, 21), to: on(0, 10), fall: .1, dusk: .1 }); let gaps = T.open({ rows: 4, gaps: [gap(0, -5), gap(0, 0), gap(0, 5)], city: 3 }); hut();
     S.stand('nimrod', ...on(0, 13.4), on(0, 21)); [['eber', -3, 17.4], ['joktan', 3.6, 20.6], ['m1', -4.4, 20], ['m2', -1.8, 23], ['v1', 5.6, 19.6], ['v2', 3, 23.6]].forEach(([k, u, w]) => S.stand(k, ...on(u, w), on(0, 13.4)));
-    S.black(1); await S.wait(.2); S.black(0, 1.5); S.card('The tower', 'Genesis 11:4'); S.pair('nimrod');
+    S.black(1); await S.wait(.2); S.black(0, 0.98); S.card('The tower', 'Genesis 11:4'); S.pair('nimrod');
     await S.v('And Cush begat Nimrod: he began to be a mighty one in the earth.', 'Genesis 10:8'); await S.v('And the beginning of his kingdom was Babel, and Erech, and Accad, and Calneh, in the land of Shinar.', 'Genesis 10:10');
     S.together(['nimrod'], 'point'); await S.v('And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.', 'Genesis 11:4'); S.fig('nimrod').act = null; S.pair(null);
     await S.n('You listen for the name of God in all of that. You do not hear it. But everyone is already picking up their tools.');
     S.job('nimrod', [go(-8, 14.4), { do: 'point', s: 4, ...face(-8, 10) }, { do: 'hips', s: 5 }, go(9, 14.4), { do: 'point', s: 4, ...face(9, 10) }, { do: 'hips', s: 5 }]); S.job('eber', JOBS.stir([21, 18.75], POT)); S.job('joktan', JOBS.mason([4.7, 16.6], STACK, [10.75, 4], [9.6, 4])); S.job('m1', JOBS.mason([4, 17.2], [4, 18.4], [-10.75, 3], [-9.6, 3])); S.job('m2', JOBS.carry('clay', [-17.8, 18.8], [-18.8, 19.4], [-12, 6], [-11, 5.4])); S.job('v1', JOBS.carry('bricks', [11.6, 20.6], [12.4, 19.8], [7.4, 17.4], STACK)); S.job('v2', JOBS.carry('jar', [-17.4, 10.6], WELL, [-9.6, 13.6], [-9, 12.6]));
     const lay = async (g, n) => { await S.each('Lay them in the wall', [{ at: g.at, glow: '#ffb070', verb: 'Lay', async on() { await S.near(g.at, 0, g.wall); await S.do('lower', { load: null, hit() { g.lay(0); } }); await S.do('hammer', { n: 3, hit(k) { if (!k) g.lay(1); } }); S.tool(); S.toast(`${++c} of ${n}`); } }]); }, fetch = (at, look) => S.each('Take bricks from the pile', [{ at: on(...at), glow: '#ffb070', verb: 'Lift', async on() { await S.near(on(...at), 0, on(...look)); await S.do('lift', { load: 'bricks' }); } }]);
     for (const g of gaps) { await fetch([5.4, 15.5], STACK); await lay(g, 3); } c = 0;
-    await S.n('Brick, slime, brick. Someone sings, and the person beside them knows the song. The wall goes up faster than anyone thought it could.'); S.black(1, 1.3); await S.wait(1.5);
+    await S.n('Brick, slime, brick. Someone sings, and the person beside them knows the song. The wall goes up faster than anyone thought it could.'); S.black(1, 0.85); await S.wait(0.98);
     // two tiers stand, and a third has begun: everything has to be carried up the stairs
     S.set({ ...OUT, at: on(-16, 14.6), to: on(-10, 11.3), fall: .12, dusk: .25 }); gaps = T.open({ tiers: 2, rows: 4, gaps: [gap(1, 1.6), gap(2, -1.6), gap(2, 2.2)], city: 6 }); hut(); T.stack(6.7, -2.4, 14); T.stack(-6.6, 0, 14); T.put('basket', -8, -4, .11+.02);
     S.stand('m1', ...on(-8.6, 2), on(-7.4, 2)); S.stand('joktan', ...on(5.6, 1), on(4.8, 1)); S.stand('eber', ...on(-6, -2), on(-4.8, -2)); S.stand('nimrod', ...on(8.6, 8.6), on(0, 12)); S.stand('m2', ...on(4, 16.4), on(...STACK)); S.stand('v1', ...on(-2, 11.3), on(6, 11.3)); S.stand('v2', ...on(-17.4, 10.6), on(...WELL));
     S.job('joktan', JOBS.mason([6.2, -1.4], [6.7, -2.4], [5.6, 3], [4.6, 3])); S.job('eber', JOBS.mason([-6.4, -1.2], [-6.6, 0], [-5.6, -3], [-4.6, -3])); S.job('m2', JOBS.carry('bricks', [5.4, 15.5], STACK, [6.2, -3.8], [6.7, -2.6])); S.job('v1', JOBS.carry('clay', [-17.6, 18.8], [-18.8, 19.4], [8.4, 7.4], [7.4, 7])); S.job('v2', JOBS.carry('jar', [-17.4, 10.6], WELL, [-14.6, 13], [-13.8, 12.6])); S.job('nimrod', [{ do: 'hips', s: 5, ...face(0, 12) }, { do: 'point', s: 4, ...face(8.6, 0) }, { do: 'beckon', s: 4, ...face(0, 12) }]);
-    S.job('m1', [{ do: 'hips', s: 4, ...face(-7.4, 2) }, { do: 'brow' }]); T.put('jar', -17.6, 11.4, .02); S.black(1); await S.wait(.2); S.black(0, 1.5);
+    S.job('m1', [{ do: 'hips', s: 4, ...face(-7.4, 2) }, { do: 'brow' }]); T.put('jar', -17.6, 11.4, .02); S.black(1); await S.wait(.2); S.black(0, 0.98);
     await S.n('The years go by, and the tower stands on its own shoulders. Now every brick has to be carried up the stairs.');
     S.aid('m1', 'A cup of water', 'A bricklayer on the first ledge is calling down to you. You can help him, or go on up', async Q => { S.load();
       await S.n('He has been up here since the morning, and his mouth is so dry that he can only point at it. The well is at the bottom of the stairs.');
@@ -95,22 +95,22 @@ export const babel = [
       await S.v('As cold waters to a thirsty soul, so is good news from a far country.', 'Proverbs 25:25'); S.job('m1', [{ do: 'hammer', s: 7, ...face(-7.4, 2) }, { do: 'hips', s: 3 }]); });
     await S.goto('Climb the stairs that wind round the tower', on(6.1, -6.1), 1.2);
     for (const [i, g] of gaps.entries()) { await fetch([6.3, -3.6], [6.7, -2.4]); await lay(g, 3); } c = 0;
-    await S.n('From here you can see the edge of the plain, and past it a whole earth with nobody in it.'); S.black(1, 1.3); await S.wait(1.5);
+    await S.n('From here you can see the edge of the plain, and past it a whole earth with nobody in it.'); S.black(1, 0.85); await S.wait(0.98);
     // the top
     S.set({ ...OUT, at: on(-16, 14), to: on(-10, 11.3), fall: .15, dusk: .55 }); gaps = T.open({ tiers: 3, rows: 4, gaps: [gap(0, 0)], city: 9 }); hut(); S.stand('eber', ...on(3.6, 3.4), on(0, 4)); S.stand('joktan', ...on(-3.4, 1), on(-2.4, 1)); S.stand('nimrod', ...on(4, -3), on(20, -3)); S.stand('m1', ...on(-6, 6), on(-4.8, 6)); S.stand('m2', ...on(8.6, 2), on(7.4, 2)); S.stand('v1', ...on(5.4, 15.5), on(...STACK)); S.stand('v2', ...on(14, 21.6), on(...KILN));
-    S.job('joktan', [{ do: 'hammer', s: 6, ...face(-2.4, 1) }, { do: 'brow' }, { do: 'hammer', s: 5, ...face(-2.4, 1) }]); S.job('m1', [go(-6, 6), { do: 'hammer', s: 6, ...face(-6, 4.6) }, { do: 'hips', s: 3 }, go(-6, 0), { do: 'hammer', s: 6, ...face(-4.7, 0) }, { do: 'brow' }]); S.job('m2', JOBS.carry('bricks', [5.4, 15.5], STACK, [6.2, 6.2], [5.2, 5.4])); S.job('v1', JOBS.carry('bricks', [12.6, 21.4], [13.4, 20.6], [4, 17.2], [4, 18.4])); S.job('v2', [{ do: 'tend', s: 6, ...face(...KILN) }, { do: 'hips', s: 4 }, { do: 'beckon', s: 3, ...face(4, 18) }]); S.job('eber', [{ do: 'hips', s: 5, ...face(0, 4) }, { do: 'brow' }]); S.load('bricks'); S.black(1); await S.wait(.2); S.black(0, 1.5);
+    S.job('joktan', [{ do: 'hammer', s: 6, ...face(-2.4, 1) }, { do: 'brow' }, { do: 'hammer', s: 5, ...face(-2.4, 1) }]); S.job('m1', [go(-6, 6), { do: 'hammer', s: 6, ...face(-6, 4.6) }, { do: 'hips', s: 3 }, go(-6, 0), { do: 'hammer', s: 6, ...face(-4.7, 0) }, { do: 'brow' }]); S.job('m2', JOBS.carry('bricks', [5.4, 15.5], STACK, [6.2, 6.2], [5.2, 5.4])); S.job('v1', JOBS.carry('bricks', [12.6, 21.4], [13.4, 20.6], [4, 17.2], [4, 18.4])); S.job('v2', [{ do: 'tend', s: 6, ...face(...KILN) }, { do: 'hips', s: 4 }, { do: 'beckon', s: 3, ...face(4, 18) }]); S.job('eber', [{ do: 'hips', s: 5, ...face(0, 4) }, { do: 'brow' }]); S.load('bricks'); S.black(1); await S.wait(.2); S.black(0, 0.98);
     await S.goto('Carry the last bricks to the top', on(-1.6, -3.4), 1.3); await lay(gaps[0], 1); await S.wait(.4);
     { const [vx, vz] = on(27, 30); T.view([vx, 9, vz], () => [T.middle[0], 6, T.middle[2]], [-.5, .12, .1]); } await S.wait(2.4);
     await S.n('There is nothing higher in the whole land. The people on the ground are as small as seeds.'); T.view(null); S.film(1); await S.wait(.6);
     const i = await S.ask('You look at what you have built. What do you think of?', ['Our name', 'The one who made the clay']);
     if (i === 0) await S.n('Our name. You try to say it out loud, and up here in the wind it is a very small sound.'); else await S.n('You look up, and the sky is no nearer than it was when you stood in the pit.');
-    await S.v('Except the LORD build the house, they labour in vain that build it:', 'Psalm 127:1'); S.black(1, 1.5); await S.wait(1.7);
+    await S.v('Except the LORD build the house, they labour in vain that build it:', 'Psalm 127:1'); S.black(1, 0.98); await S.wait(1.1);
   } },
   { title: 'Babel', quest: 'Find the people who understand you', ref: 'Genesis 11:5-9', async run(S) {
     const T = S.tower; S.set({ ...OUT, at: on(-6, 18), to: on(0, 6), fall: .1, dusk: .2 }); T.open({ tiers: 3, rows: 4, city: 9 }); const { kiln } = yard(T, true); T.stack(...STACK, 48); T.stack(4, 18.4, 40);
     S.stand('m1', ...on(3, 14.8), on(...STACK)); S.stand('v1', ...on(-13, 15.6), on(-10, 14)); S.stand('nimrod', ...on(10.4, 14.4), on(0, 12)); S.stand('m2', ...on(20.4, 9), on(10, 9)); S.stand('eber', ...on(-6, 6.2), on(-4.8, 5)); S.stand('joktan', ...on(18.6, 19.6), on(...POT)); S.stand('v2', ...on(-14.6, -8), on(-10, -8)); const FOLK = ['m1', 'v1', 'nimrod', 'm2', 'eber', 'joktan', 'v2'];
     S.job('m1', JOBS.carry('bricks', [5.4, 15.5], STACK, [-12.6, 14.4], [-12, 13.4])); S.job('v1', JOBS.carry('jar', [-17.4, 10.6], WELL, [-13, 15.6], [-12, 15])); S.job('nimrod', [{ do: 'point', s: 4, ...face(0, 12) }, { do: 'hips', s: 5 }]); S.job('m2', JOBS.carry('clay', [20.4, 9], [21, 8], [13.8, 9], [12.6, 9])); S.job('eber', [{ do: 'hammer', s: 6, ...face(-6, 4.7) }, { do: 'brow' }]); S.job('joktan', JOBS.stir([20, 18.6], POT)); S.job('v2', JOBS.carry('basket', [-14.6, -8], [-15.4, -7.4], [-14, 4], [-14, 5]));
-    S.black(1); await S.wait(.2); S.black(0, 1.6); S.card('Babel', 'Genesis 11:5-9');
+    S.black(1); await S.wait(.2); S.black(0, 1); S.card('Babel', 'Genesis 11:5-9');
     await S.n('It is a morning like any other. The kiln is lit, and somebody is singing on the stairs.'); { const [vx, vz] = on(-22, 26); T.view([vx, 5, vz], () => [T.middle[0], 9, T.middle[2]], [.25, .06, 0]); } T.glory(1); S.sound('light'); await S.wait(2.6);
     await S.v('And the LORD came down to see the city and the tower, which the children of men builded.', 'Genesis 11:5'); await S.n('It was meant to reach heaven. He had to come down to see it.');
     await S.v('Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do.', 'Genesis 11:6', GOD);
@@ -129,10 +129,10 @@ export const babel = [
     // every family takes up what it can carry, and goes its own way
     S.unaid();     S.job('m1', [go(34, 2, { load: 'sheaf', pace: 1.5 }), { s: 999 }]); S.job('nimrod', [go(7, 15.4), { do: 'point', s: 4, ...face(0, 8) }, { do: 'shrug', n: 2, ...face(0, 8) }, { do: 'hips', s: 6, ...face(0, 8) }]); S.job('m2', [go(30, -24, { load: 'basket', pace: 1.45 }), { s: 999 }]); S.job('v1', [go(29, -26, { load: 'jar', pace: 1.45 }), { s: 999 }]); S.storm(.25, 6); S.dusk(.6, 8); S.shade(.25, 6);
     await S.v('So the LORD scattered them abroad from thence upon the face of all the earth: and they left off to build the city.', 'Genesis 11:8'); await S.goto('Go to your family', on(-16.6, 14), 2); mine.forEach((k, i) => S.job(k, [go(-33-i, 19+i*2.4, { load: ['beam', 'sheaf', 'basket'][i], pace: 1.75 }), { s: 999 }]));
-    await S.goto('Leave the plain with them', on(-28, 18), 2.4); S.black(1, 1.2); await S.wait(1.4); for (const k of [...FOLK, 'peleg']) S.hide(k); { const [vx, vz] = on(-23, 24); T.view([vx, 3.4, vz], () => [T.middle[0], 6.4, T.middle[2]], [-.1, .06, .06]); } kiln.out(); for (const [k, u, w] of [['basket', -17, 16.5], ['clay', -15.4, 19], ['basket', -20, 14.4], ['bricks', -13.6, 14.6], ['jar', -18.4, 15.4]]) T.put(k, u, w); S.storm(.3, 1); S.black(0, 2); await S.wait(2.2);
+    await S.goto('Leave the plain with them', on(-28, 18), 2.4); S.black(1, 0.78); await S.wait(0.91); for (const k of [...FOLK, 'peleg']) S.hide(k); { const [vx, vz] = on(-23, 24); T.view([vx, 3.4, vz], () => [T.middle[0], 6.4, T.middle[2]], [-.1, .06, .06]); } kiln.out(); for (const [k, u, w] of [['basket', -17, 16.5], ['clay', -15.4, 19], ['basket', -20, 14.4], ['bricks', -13.6, 14.6], ['jar', -18.4, 15.4]]) T.put(k, u, w); S.storm(.3, 1); S.black(0, 1.3); await S.wait(2.2);
     await S.n('You look back once. The baskets lie where people put them down, and the kiln has gone out. There is sand on the first step already.');
     await S.v('Therefore is the name of it called Babel; because the LORD did there confound the language of all the earth: and from thence did the LORD scatter them abroad upon the face of all the earth.', 'Genesis 11:9');
-    await S.n('They wanted a name so that they would never be scattered. Now they are scattered, and this is the name.'); S.black(1, 2); await S.wait(2.2); T.view(null); S.tense(0);
+    await S.n('They wanted a name so that they would never be scattered. Now they are scattered, and this is the name.'); S.black(1, 1.3); await S.wait(1.4); T.view(null); S.tense(0);
     await S.n('But God is not finished with the families of the earth. You have a son, and you call him Reu. Four generations after him, a boy is born, and his name is Abram.');
     await S.v('and in thee shall all families of the earth be blessed.', 'Genesis 12:3', GOD);
   } },
